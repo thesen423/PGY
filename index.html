@@ -295,7 +295,12 @@ function copyText(t){
 
 /* ---------- 學員端 ---------- */
 async function load(){
-  try { const d = await run("getHome"); S.courses = d.courses || []; S.news = d.news || []; } catch (e) { S.courses = []; S.news = []; toast("載入失敗，請重新整理"); }
+  try { const d = await run("getHome"); S.courses = d.courses || []; S.news = d.news || []; }
+  catch (e) {
+    // 後端若還是舊版本（沒有 getHome），改用舊的 getData，至少讓課程正常顯示
+    try { S.courses = await run("getData"); S.news = []; }
+    catch (x) { S.courses = []; S.news = []; toast("載入失敗，請重新整理"); }
+  }
   if (S.view !== "admin") render();
 }
 
@@ -447,7 +452,10 @@ function adminHtml(){
 }
 
 async function loadAdmin(){
-  try { const r = await Promise.all([run("adminList", S.pw), run("adminNewsList", S.pw)]); S.admin = r[0]; NEWS = r[1]; }
+  try {
+    S.admin = await run("adminList", S.pw);
+    run("adminNewsList", S.pw).then(n => { NEWS = n; if (S.view === "admin") render(); }, () => { NEWS = "err"; if (S.view === "admin") render(); });
+  }
   catch (e) { toast(em(e)); if (/密碼/.test(em(e))) S.pw = ""; S.admin = null; }
   render();
 }
@@ -504,6 +512,7 @@ const pad2 = n => String(n).padStart(2, "0");
 function todayStr(){ const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
 function newsAdminHtml(){
   let h = `<div class="card is-open news-admin"><div class="row"><h2>最新消息</h2><button class="sm" data-act="newNews">＋ 新增消息</button></div>`;
+  if (NEWS === "err") return h + '<div class="meta" style="margin-top:10px">無法載入最新消息：後端還是舊版本，請到 Apps Script 用「管理部署 → 新版本」重新部署。</div></div>';
   if (!NEWS) return h + '<div class="meta" style="margin-top:10px">載入中…</div></div>';
   if (!NEWS.length) return h + '<div class="meta" style="margin-top:10px">還沒有消息，按「新增消息」發布第一則。</div></div>';
   return h + '<div class="na-list">' + NEWS.map(n => `<div class="na-row ${n.show ? "" : "off"}"><span class="na-d">${esc(n.date)}</span><span class="tag">${esc(n.cat || "公告")}</span><span class="na-t">${esc(n.title)}${n.show ? "" : "（未顯示）"}</span>
@@ -522,7 +531,7 @@ function newsEditor(n, err){
     <div class="acts"><button type="button" class="ghost" style="flex:1" data-act="closeSheet">取消</button><button type="submit" style="flex:2">儲存</button></div></form>`);
 }
 async function reloadNews(){
-  try { NEWS = await NEWS_API.list(); } catch (x) { toast(em(x)); }
+  try { NEWS = await NEWS_API.list(); } catch (x) { NEWS = "err"; toast(em(x)); }
   NEWS_API.after();
 }
 async function submitNews(f){
@@ -530,13 +539,13 @@ async function submitNews(f){
   const n = { id: fd.get("id"), date: fd.get("date"), cat: fd.get("cat"), title: fd.get("title"), link: fd.get("link"), show: fd.get("show") === "1" };
   btn.disabled = true; btn.classList.add("busy");
   try { await NEWS_API.save(n); closeSheet(); toast("已儲存"); reloadNews(); }
-  catch (x) { btn.disabled = false; btn.classList.remove("busy"); err.textContent = em(x); }
+  catch (x) { btn.disabled = false; btn.classList.remove("busy"); err.textContent = em(x); if (/找不到/.test(em(x))) reloadNews(); }
 }
 document.addEventListener("click", async e => {
   const t = e.target.closest("[data-act]"); if (!t) return;
   const a = t.dataset.act, id = t.dataset.id;
   if (a === "newNews") return newsEditor();
-  if (a === "editNews") return newsEditor((NEWS || []).find(x => x.id === id));
+  if (a === "editNews") return newsEditor((Array.isArray(NEWS) ? NEWS : []).find(x => x.id === id));
   if (a === "delNews") {
     if (!(await ask("確定刪除這則消息？", "刪除"))) return;
     try { await NEWS_API.del(id); toast("已刪除"); } catch (x) { toast(em(x)); }
