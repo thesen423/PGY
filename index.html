@@ -219,6 +219,22 @@ button.x{position:absolute;right:12px;top:10px;background:none;border:0;color:va
 .rf-note{text-align:center;font-size:12px;color:var(--sub);margin-top:12px;letter-spacing:.06em}
 .old-api{background:var(--tx);color:var(--bg);border-radius:6px;padding:12px 16px;font-size:13px;line-height:1.7;margin:12px 0}
 @media (hover:hover){button.x:hover{box-shadow:none !important;transform:none !important;color:var(--tx)}}
+/* ===== 課程卡片：緊湊版 ===== */
+.course{padding:12px 12px 16px}
+.c-panel{padding:14px 16px 14px}
+.c-panel .c-head{margin:8px 0 0;align-items:center}
+.c-head h2{font-size:21px;line-height:1.35}
+.c-seat b{font-size:32px}
+.c-seat span{font-size:10px;letter-spacing:.18em}
+.c-tags{margin-top:10px;gap:6px}
+.c-tag{padding:2px 12px;font-size:11px}
+.c-grid{gap:12px 16px;padding:14px 6px 0}
+.c-k{font-size:11px}
+.c-v{margin-top:2px}
+.c-foot{padding:0 6px}
+.c-prog{margin-top:16px}
+.c-prog-t{margin-bottom:6px}
+.course .blk{margin-top:14px}
 </style>
 </head>
 <body>
@@ -351,10 +367,10 @@ function cardHtml(c, idx){
   return `<article id="course-${esc(c.id)}" class="course ${c.open ? "is-open" : "is-closed"}" style="animation-delay:${(idx || 0) * 90 + 150}ms">
     <div class="c-panel">
       <div class="c-top"><span class="c-no">COURSE ${String((idx || 0) + 1).padStart(2, "0")}</span>${st}</div>
-      <div class="c-tags">${tags}</div>
       <div class="c-head"><h2>${esc(c.title)}</h2><div class="c-seat"><b data-n="${left}">${left}</b><span>剩餘名額</span></div></div>
+      <div class="c-tags">${tags}</div>
     </div>
-    <div class="c-grid">${it("cal", "日期", esc(dPart))}${tm ? it("clock", "時間", esc(tm)) : ""}${it("pin", "地點", esc(c.place))}${it("user", "課程導師", c.teacher ? esc(c.teacher) : '<span class="c-tbd">待公布</span>')}${it("seat", "名額", c.cap + " 人")}${c.note ? it("note", "備註", esc(c.note), true) : ""}${c.deadline ? it("flag", "報名截止", esc(c.deadline), true) : ""}</div>
+    <div class="c-grid">${it("cal", "日期", esc(dPart))}${tm ? it("clock", "時間", esc(tm)) : ""}${it("pin", "地點", esc(c.place))}${it("user", "課程導師", c.teacher ? esc(c.teacher) : '<span class="c-tbd">待公布</span>')}${c.note ? it("note", "備註", esc(c.note), true) : ""}${c.deadline ? it("flag", "報名截止", esc(c.deadline), true) : ""}</div>
     <div class="c-foot"><div class="c-prog"><div class="c-prog-t"><span>報名進度</span><span><b>${Math.min(c.count, c.cap)}</b> / ${c.cap}${wait ? "・候補 " + wait : ""}</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div></div>
     ${btn}</div></article>`;
