@@ -72,7 +72,7 @@ tr.x td{opacity:.5}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--tx);margin:6px 0;letter-spacing:.06em}.chk input{width:auto;accent-color:var(--ac)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.course{background:var(--card);border:2px solid var(--ln);border-top:5px solid var(--ac);border-radius:4px;padding:24px 22px 22px;margin:20px 0}
+.course{background:var(--card);border:2px solid var(--ln);border-radius:6px;padding:14px 14px 20px;margin:20px 0}
 .c-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .c-no{font-family:"Times New Roman",Times,serif;font-size:12px;letter-spacing:.32em;color:var(--ac)}
 .c-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:12px 0 4px}
@@ -91,7 +91,7 @@ tr.x td{opacity:.5}
 button.outline{background:transparent;color:var(--ac);border-color:var(--ac)}
 .card .bar{margin:16px 0 8px}
 .course.is-open,.card.is-open{background:var(--white)}
-.course.is-closed{background:transparent;border-top-color:var(--sub)}
+.course.is-closed{background:transparent}
 .course.is-closed .c-head h2,.course.is-closed .c-info dd{color:var(--sub)}
 .course.is-closed .c-seat b,.course.is-closed .c-no{color:var(--sub)}
 .course.is-closed .bar i{background:var(--sub)}
@@ -142,6 +142,58 @@ button.busy::before{content:"";display:inline-block;width:12px;height:12px;borde
 }
 .still,.still>*{animation:none !important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+.tag{display:inline-block;background:var(--chip);color:var(--ac);border-radius:3px;padding:1px 10px;font-size:12px;letter-spacing:.1em;white-space:nowrap}
+.tag.hot{background:var(--ac);color:var(--acx)}
+.news-admin h2{font-size:18px}
+.na-list{margin-top:12px}
+.na-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:2px solid var(--ln)}
+.na-row:last-child{border-bottom:0}
+.na-row.off{opacity:.5}
+.na-d{font-family:"Times New Roman",Times,serif;font-size:13px;color:var(--sub);flex:none}
+.na-t{flex:1;min-width:160px;font-size:14px}
+.na-a{display:flex;gap:6px}
+/* ===== 課程卡片（導師版） ===== */
+.c-panel{background:var(--chip);border-radius:4px;padding:18px 18px 20px}
+.c-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.c-tag{background:var(--white);color:var(--ac);border-radius:99px;padding:3px 14px;font-size:12px;letter-spacing:.1em}
+.c-panel .c-head{margin:14px 0 0}
+.c-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;padding:22px 8px 4px}
+.c-it.full{grid-column:1/-1}
+.c-k{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:12px;letter-spacing:.18em}
+.c-k svg{width:15px;height:15px;flex:none}
+.c-v{margin-top:6px;font-size:15px;line-height:1.5;word-break:break-word}
+.c-tbd{color:var(--sub)}
+.c-foot{padding:0 8px}
+.course.is-closed .c-panel{background:rgba(var(--ink),.06)}
+.course.is-closed .c-tag{color:var(--sub)}
+.course.is-closed .c-v{color:var(--sub)}
+@media (max-width:360px){.c-grid{grid-template-columns:1fr}}
+/* ===== 最新消息／即將開課 ===== */
+.panel{background:var(--white);border:2px solid var(--ln);border-radius:6px;padding:20px 22px 6px;margin:20px 0;animation:fadeUp .55s cubic-bezier(.2,.7,.2,1) both}
+.p-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:2px solid var(--ln)}
+.p-en{font-family:"Times New Roman",Times,serif;font-size:15px;letter-spacing:.32em;color:var(--tx);margin-right:12px}
+.p-zh{font-size:14px;letter-spacing:.16em;color:var(--sub)}
+button.p-more{background:none;border:0;color:var(--tx);padding:4px 0;font-size:13px;letter-spacing:.12em}
+.n-item{display:flex;align-items:stretch;gap:18px;padding:18px 0;border-bottom:2px solid var(--ln);color:var(--tx);text-decoration:none;text-align:left}
+.n-item:last-child{border-bottom:0}
+.n-date{flex:none;width:72px;text-align:center;border-right:2px solid var(--ln);padding-right:16px;display:flex;flex-direction:column;justify-content:center}
+.n-date b{font-family:"Times New Roman",Times,serif;font-size:26px;line-height:1.1;letter-spacing:.02em}
+.n-date small{font-size:12px;color:var(--sub);letter-spacing:.12em;margin-top:4px}
+.n-body{flex:1;min-width:0}
+.n-title{margin-top:8px;font-size:15px;line-height:1.55;transition:color .2s}
+.n-meta{margin-top:4px;font-size:12px;color:var(--sub);letter-spacing:.06em}
+.n-go{color:var(--ac)}
+a.n-item,.u-item{cursor:pointer}
+.u-item{align-items:center}
+.u-go{flex:none;color:var(--ac);font-size:18px;transition:transform .2s}
+.sec-t{margin:34px 0 -4px;padding-left:2px}
+@keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(var(--g),0)}35%{box-shadow:0 0 0 6px rgba(var(--g),.35)}}
+.course.flash{animation:flash 1.4s ease}
+@media (hover:hover){
+  a.n-item:hover .n-title,.u-item:hover .n-title{color:var(--ac)}
+  .u-item:hover .u-go{transform:translateX(4px)}
+  button.p-more:hover{box-shadow:none !important;transform:none !important;color:var(--ac)}
+}
 </style>
 </head>
 <body>
@@ -193,6 +245,15 @@ function icsDownload(c){
     toast("已下載行事曆檔，點開即可加入");
   } catch (x) { toast("無法下載，請改用 Google 日曆"); }
 }
+const ICON = (p => Object.fromEntries(Object.entries(p).map(([k, v]) => [k, '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + v + '</svg>'])))({
+  cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+  pin: '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+  seat: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14.3c2 .7 3.5 2.7 3.5 5.7"/>',
+  note: '<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  flag: '<path d="M5 21V4M5 4h12l-2.5 4.5L17 13H5"/>'
+});
 const STETH = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 9v15a8 8 0 0 0 16 0V9"/><circle cx="14" cy="7" r="2"/><circle cx="30" cy="7" r="2"/><path d="M22 32v8a12 12 0 0 0 24 0v-6"/><circle cx="46" cy="28" r="6"/><circle cx="46" cy="28" r="1.8" fill="currentColor"/></svg>';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -234,7 +295,7 @@ function copyText(t){
 
 /* ---------- 學員端 ---------- */
 async function load(){
-  try { S.courses = await run("getData"); } catch (e) { S.courses = []; toast("載入失敗，請重新整理"); }
+  try { const d = await run("getHome"); S.courses = d.courses || []; S.news = d.news || []; } catch (e) { S.courses = []; S.news = []; toast("載入失敗，請重新整理"); }
   if (S.view !== "admin") render();
 }
 
@@ -251,22 +312,61 @@ function cardHtml(c, idx){
   const left = Math.max(c.cap - c.count, 0), wait = Math.max(c.count - c.cap, 0);
   const pct = c.cap ? Math.min(100, Math.round(Math.min(c.count, c.cap) / c.cap * 100)) : 0;
   const st = !c.open ? '<span class="chip">已截止</span>' : left > 0 ? '<span class="chip ok">報名中</span>' : '<span class="chip solid">已額滿・可候補</span>';
-  const lv = c.levels.length ? c.levels.map(l => `<span class="lv">${esc(l)}</span>`).join("") : '<span class="lv">不限級別</span>';
+  const tags = (c.levels.length ? c.levels : ["不限級別"]).map(l => `<span class="c-tag">${esc(l)}</span>`).join("");
   const btn = c.open ? `<button class="blk ${left > 0 ? "" : "outline"}" data-act="reg" data-id="${esc(c.id)}">${left > 0 ? "我要報名" : "登記候補"}</button>` : '<button class="blk ghost" disabled>已截止報名</button>';
-  const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
-  return `<article class="course ${c.open ? "is-open" : "is-closed"}" style="animation-delay:${(idx || 0) * 90 + 150}ms">
-    <div class="c-top"><span class="c-no">COURSE ${String((idx || 0) + 1).padStart(2, "0")}</span>${st}</div>
-    <div class="c-head"><h2>${esc(c.title)}</h2><div class="c-seat"><b data-n="${left}">${left}</b><span>剩餘名額</span></div></div>
-    <dl class="c-info">${row("日期", esc(c.when))}${row("地點", esc(c.place))}${c.note ? row("備註", esc(c.note)) : ""}${row("對象", lv)}${c.deadline ? row("報名截止", esc(c.deadline)) : ""}</dl>
-    <div class="c-prog"><div class="c-prog-t"><span>報名進度</span><span><b>${Math.min(c.count, c.cap)}</b> / ${c.cap}${wait ? "・候補 " + wait : ""}</span></div>
+  const tm = (String(c.when).match(/\d{1,2}:\d{2}\s*[–—~～\-至到]+\s*\d{1,2}:\d{2}/) || [""])[0];
+  const dPart = (tm ? String(c.when).replace(tm, "").trim() : "") || c.when;
+  const it = (ic, k, v, full) => `<div class="c-it${full ? " full" : ""}"><div class="c-k">${ICON[ic]}<span>${k}</span></div><div class="c-v">${v}</div></div>`;
+  return `<article id="course-${esc(c.id)}" class="course ${c.open ? "is-open" : "is-closed"}" style="animation-delay:${(idx || 0) * 90 + 150}ms">
+    <div class="c-panel">
+      <div class="c-top"><span class="c-no">COURSE ${String((idx || 0) + 1).padStart(2, "0")}</span>${st}</div>
+      <div class="c-tags">${tags}</div>
+      <div class="c-head"><h2>${esc(c.title)}</h2><div class="c-seat"><b data-n="${left}">${left}</b><span>剩餘名額</span></div></div>
+    </div>
+    <div class="c-grid">${it("cal", "日期", esc(dPart))}${tm ? it("clock", "時間", esc(tm)) : ""}${it("pin", "地點", esc(c.place))}${it("user", "課程導師", c.teacher ? esc(c.teacher) : '<span class="c-tbd">待公布</span>')}${it("seat", "名額", c.cap + " 人")}${c.note ? it("note", "備註", esc(c.note), true) : ""}${c.deadline ? it("flag", "報名截止", esc(c.deadline), true) : ""}</div>
+    <div class="c-foot"><div class="c-prog"><div class="c-prog-t"><span>報名進度</span><span><b>${Math.min(c.count, c.cap)}</b> / ${c.cap}${wait ? "・候補 " + wait : ""}</span></div>
     <div class="bar"><i style="width:${pct}%"></i></div></div>
-    ${btn}</article>`;
+    ${btn}</div></article>`;
+}
+
+/* ---------- 最新消息／即將開課 ---------- */
+const WD = "日一二三四五六";
+function startOf(c){
+  const t = parseWhen(c.when); if (!t) return null;
+  const x = t.start;
+  return new Date(+x.slice(0, 4), +x.slice(4, 6) - 1, +x.slice(6, 8), +x.slice(9, 11), +x.slice(11, 13));
+}
+function newsHtml(){
+  const list = S.news || []; if (!list.length) return "";
+  const more = list.length > 3, shown = S.newsAll ? list : list.slice(0, 3);
+  return `<section class="panel"><div class="p-head"><div><span class="p-en">NEWS</span><span class="p-zh">最新消息</span></div>${more ? `<button type="button" class="p-more" data-act="newsMore">${S.newsAll ? "收合 ↑" : "查看全部 →"}</button>` : ""}</div>
+    ${shown.map(n => {
+      const d = String(n.date || "").split("-");
+      const inner = `<div class="n-date"><b>${esc((d[1] || "") + "/" + (d[2] || ""))}</b><small>${esc(d[0] || "")}</small></div><div class="n-body"><span class="tag">${esc(n.cat || "公告")}</span><div class="n-title">${esc(n.title)}${n.link ? ' <span class="n-go">↗</span>' : ""}</div></div>`;
+      return n.link ? `<a class="n-item" href="${esc(n.link)}" target="_blank" rel="noopener">${inner}</a>` : `<div class="n-item">${inner}</div>`;
+    }).join("")}</section>`;
+}
+function upcomingHtml(){
+  const now = new Date(), day0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const list = (S.courses || []).map(c => ({ c: c, d: startOf(c) })).filter(x => x.d && x.d >= now).sort((a, b) => a.d - b.d).slice(0, 3);
+  const head = '<div class="p-head"><div><span class="p-en">UPCOMING</span><span class="p-zh">即將開課</span></div></div>';
+  if (!list.length) return `<section class="panel">${head}<div class="meta" style="padding:16px 0 12px">目前沒有即將開課的課程，新課程公布後會顯示在這裡。</div></section>`;
+  return `<section class="panel">${head}${list.map(({ c, d }) => {
+    const days = Math.round((new Date(d.getFullYear(), d.getMonth(), d.getDate()) - day0) / 86400000);
+    const when = days === 0 ? "今天開課" : days === 1 ? "明天開課" : days + " 天後";
+    const left = Math.max(c.cap - c.count, 0);
+    const st = !c.open ? "已截止報名" : left > 0 ? "剩 " + left + " 位" : "已額滿・可候補";
+    const tm = (String(c.when).match(/\d{1,2}:\d{2}\s*[–—~～\-至到]+\s*\d{1,2}:\d{2}/) || [""])[0];
+    return `<div class="n-item u-item" role="button" tabindex="0" data-act="goCourse" data-id="${esc(c.id)}"><div class="n-date"><b>${pad2(d.getMonth() + 1)}/${pad2(d.getDate())}</b><small>週${WD[d.getDay()]}</small></div>
+      <div class="n-body"><span class="tag ${days <= 3 ? "hot" : ""}">${when}</span><div class="n-title">${esc(c.title)}</div><div class="n-meta">${esc(tm)}${tm ? "・" : ""}${esc(c.place)}${c.teacher ? "・" + esc(c.teacher) : ""}・${st}</div></div><span class="u-go">→</span></div>`;
+  }).join("")}</section>`;
 }
 
 function homeHtml(){
   if (S.courses === null) return '<div class="sk"></div><div class="sk"></div>';
-  if (!S.courses.length) return '<div class="card meta">目前沒有課程，請稍後再來看看。</div>';
-  return S.courses.slice().sort((a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0)).map(cardHtml).join("");
+  const top = newsHtml() + upcomingHtml();
+  if (!S.courses.length) return top + '<div class="card meta">目前沒有課程，請稍後再來看看。</div>';
+  return top + '<div class="sec-t"><span class="p-en">COURSES</span><span class="p-zh">課程列表</span></div>' + S.courses.slice().sort((a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0)).map(cardHtml).join("");
 }
 
 function mineHtml(){
@@ -301,7 +401,7 @@ function regForm(c, err){
   const left = Math.max(c.cap - c.count, 0);
   const opts = ["PGY2", "PGY1", "UGY"].map(l => `<option ${l === (store.get("lv") || "PGY2") ? "selected" : ""}>${l}</option>`).join("");
   sheet(`<form data-form="reg" data-id="${esc(c.id)}"><h3>${esc(c.title)}</h3>
-    <div class="meta">${esc(c.when)}・${esc(c.place)}</div>
+    <div class="meta">${esc(c.when)}・${esc(c.place)}${c.teacher ? "・" + esc(c.teacher) : ""}</div>
     ${left === 0 ? '<div class="meta warn">目前已額滿，送出後會列入候補。</div>' : ""}
     <label>姓名</label><input name="name" required value="${esc(store.get("name"))}" autocomplete="name">
     <label>人事號</label><input name="empId" required value="${esc(store.get("emp"))}" autocomplete="off">
@@ -326,7 +426,7 @@ function adminHtml(){
   if (!L) return h + '<div class="sk"></div><div class="sk"></div>';
   if (!L.length) return h + '<div class="card meta">還沒有課程，按右上角「新增課程」開始。</div>';
   const total = L.reduce((a, c) => a + c.regs.filter(r => r.status !== "已取消").length, 0);
-  h += `<div class="meta">共 ${L.length} 門課程・${total} 筆有效報名</div>`;
+  h += `<div class="meta">共 ${L.length} 門課程・${total} 筆有效報名</div>` + newsAdminHtml();
   h += L.slice().sort((a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0)).map(c => {
     const act = c.regs.filter(r => r.status !== "已取消");
     const wait = Math.max(act.length - c.cap, 0);
@@ -334,7 +434,7 @@ function adminHtml(){
     const rows = c.regs.map((r, i) => `<tr class="${r.status === "已取消" ? "x" : ""}"><td>${esc(r.time)}</td><td>${esc(r.name)}</td><td>${esc(r.empId)}</td><td>${esc(r.code || "")}</td><td>${esc(r.level)}</td><td>${esc(r.status)}</td><td>${esc(r.cancelTime || "")}</td>
       <td>${r.status === "已取消" ? "" : `<a class="bad" style="cursor:pointer" data-act="cancelReg" data-id="${esc(c.id)}" data-emp="${esc(r.empId)}">取消</a>`}</td></tr>`).join("");
     return `<div class="card ${c.open ? "is-open" : "is-closed"}"><div class="row"><h2>${esc(c.title)}</h2>${chip}</div>
-      <div class="meta" style="margin-top:6px">${esc(c.when)}・${esc(c.place)}</div>
+      <div class="meta" style="margin-top:6px">${esc(c.when)}・${esc(c.place)}${c.teacher ? "・導師 " + esc(c.teacher) : ""}</div>
       <div class="meta">對象：${c.levels.length ? esc(c.levels.join("、")) : "不限級別"}${c.deadline ? "・截止 " + esc(c.deadline) : ""}</div>
       <div class="meta"><b>正取 ${Math.min(act.length, c.cap)}／${c.cap}</b>${wait ? "・候補 " + wait : ""}</div>
       <div class="acts"><button class="sm" data-act="editCourse" data-id="${esc(c.id)}">編輯</button><button class="sm ghost" data-act="dupCourse" data-id="${esc(c.id)}">複製</button><button class="sm ghost mv" data-act="moveCourse" data-id="${esc(c.id)}" data-dir="-1" title="上移">↑ 上移</button><button class="sm ghost mv" data-act="moveCourse" data-id="${esc(c.id)}" data-dir="1" title="下移">↓ 下移</button>
@@ -347,18 +447,19 @@ function adminHtml(){
 }
 
 async function loadAdmin(){
-  try { S.admin = await run("adminList", S.pw); }
+  try { const r = await Promise.all([run("adminList", S.pw), run("adminNewsList", S.pw)]); S.admin = r[0]; NEWS = r[1]; }
   catch (e) { toast(em(e)); if (/密碼/.test(em(e))) S.pw = ""; S.admin = null; }
   render();
 }
 
 function editor(c, err, dup){
-  c = c || { id: "", title: "", when: "", place: "", cap: 6, levels: ["PGY2"], note: "", deadline: "", statusOpen: true };
+  c = c || { id: "", title: "", when: "", place: "", teacher: "", cap: 6, levels: ["PGY2"], note: "", deadline: "", statusOpen: true };
   const lv = ["PGY2", "PGY1", "UGY"].map(l => `<label class="chk"><input type="checkbox" name="lv" value="${l}" ${c.levels.indexOf(l) >= 0 ? "checked" : ""}>${l}</label>`).join("");
   sheet(`<form data-form="course"><h3>${c.id ? "編輯課程" : dup ? "複製課程" : "新增課程"}</h3>${dup ? '<div class="meta">已帶入原課程內容，請修改日期、地點等資訊後儲存，會建立成一門新課程。</div>' : ""}<input type="hidden" name="id" value="${esc(c.id)}">
     <label>課程名稱</label><input name="title" required value="${esc(c.title)}">
     <label>日期時間（例：10/14（三）13:00–14:00）</label><input name="when" required value="${esc(c.when)}">
     <label>地點</label><input name="place" required value="${esc(c.place)}">
+    <label>課程導師（選填）</label><input name="teacher" value="${esc(c.teacher || "")}" placeholder="例：王小明 醫師">
     <div class="grid2"><div><label>名額</label><input name="cap" type="number" min="1" required value="${esc(c.cap)}"></div>
     <div><label>狀態</label><select name="open"><option value="1" ${c.statusOpen ? "selected" : ""}>開放報名</option><option value="0" ${c.statusOpen ? "" : "selected"}>手動截止</option></select></div></div>
     <label>限定級別（都不勾＝不限）</label><div class="row" style="justify-content:flex-start;gap:18px">${lv}</div>
@@ -373,8 +474,8 @@ function downloadCsv(c){
   const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
   const tx = v => q('="' + String(v == null ? "" : v).replace(/"/g, "") + '"');
   const list = c.regs.filter(r => r.status !== "已取消").concat(c.regs.filter(r => r.status === "已取消"));
-  const head = ["序號","課程名稱","日期時間","地點","狀態","姓名","人事號","簡碼","級別","報名時間","取消時間"].map(q).join(",");
-  const body = list.map((r, i) => [q(i + 1), q(c.title), q(c.when), q(c.place), q(r.status), q(r.name), tx(r.empId), tx(r.code), q(r.level), q(r.timeFull || r.time), q(r.cancelFull || "")].join(","));
+  const head = ["序號","課程名稱","日期時間","地點","課程導師","狀態","姓名","人事號","簡碼","級別","報名時間","取消時間"].map(q).join(",");
+  const body = list.map((r, i) => [q(i + 1), q(c.title), q(c.when), q(c.place), q(c.teacher || ""), q(r.status), q(r.name), tx(r.empId), tx(r.code), q(r.level), q(r.timeFull || r.time), q(r.cancelFull || "")].join(","));
   const csv = "\ufeff" + [head].concat(body).join("\r\n");
   try {
     const link = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -397,6 +498,53 @@ document.addEventListener("pointerdown", e => {
   if (navigator.vibrate && !b.matches(".ghost, .danger, .tabs button")) { try { navigator.vibrate(8); } catch (x) {} }
 });
 
+/* ---------- 最新消息管理（共用） ---------- */
+let NEWS = null;
+const pad2 = n => String(n).padStart(2, "0");
+function todayStr(){ const d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function newsAdminHtml(){
+  let h = `<div class="card is-open news-admin"><div class="row"><h2>最新消息</h2><button class="sm" data-act="newNews">＋ 新增消息</button></div>`;
+  if (!NEWS) return h + '<div class="meta" style="margin-top:10px">載入中…</div></div>';
+  if (!NEWS.length) return h + '<div class="meta" style="margin-top:10px">還沒有消息，按「新增消息」發布第一則。</div></div>';
+  return h + '<div class="na-list">' + NEWS.map(n => `<div class="na-row ${n.show ? "" : "off"}"><span class="na-d">${esc(n.date)}</span><span class="tag">${esc(n.cat || "公告")}</span><span class="na-t">${esc(n.title)}${n.show ? "" : "（未顯示）"}</span>
+    <span class="na-a"><button class="sm ghost" data-act="editNews" data-id="${esc(n.id)}">編輯</button><button class="sm danger" data-act="delNews" data-id="${esc(n.id)}">刪除</button></span></div>`).join("") + "</div></div>";
+}
+function newsEditor(n, err){
+  n = n || { id: "", date: todayStr(), cat: "課程公告", title: "", link: "", show: true };
+  const cats = ["課程公告", "報名提醒", "名單公告", "重要通知", "系統公告"].map(x => `<option value="${x}">`).join("");
+  sheet(`<form data-form="news"><h3>${n.id ? "編輯消息" : "新增消息"}</h3><input type="hidden" name="id" value="${esc(n.id)}">
+    <div class="grid2"><div><label>日期</label><input name="date" type="date" required value="${esc(n.date)}"></div>
+    <div><label>分類</label><input name="cat" list="newsCats" value="${esc(n.cat)}" placeholder="例：課程公告"><datalist id="newsCats">${cats}</datalist></div></div>
+    <label>標題</label><input name="title" required value="${esc(n.title)}" placeholder="例：心臟超音波課程開放報名">
+    <label>連結（選填，點標題會開啟）</label><input name="link" type="url" value="${esc(n.link)}" placeholder="https://">
+    <label class="chk" style="margin-top:16px"><input type="checkbox" name="show" value="1" ${n.show ? "checked" : ""}>顯示在報名頁</label>
+    <div class="err">${esc(err || "")}</div>
+    <div class="acts"><button type="button" class="ghost" style="flex:1" data-act="closeSheet">取消</button><button type="submit" style="flex:2">儲存</button></div></form>`);
+}
+async function reloadNews(){
+  try { NEWS = await NEWS_API.list(); } catch (x) { toast(em(x)); }
+  NEWS_API.after();
+}
+async function submitNews(f){
+  const fd = new FormData(f), btn = f.querySelector("[type=submit]"), err = f.querySelector(".err");
+  const n = { id: fd.get("id"), date: fd.get("date"), cat: fd.get("cat"), title: fd.get("title"), link: fd.get("link"), show: fd.get("show") === "1" };
+  btn.disabled = true; btn.classList.add("busy");
+  try { await NEWS_API.save(n); closeSheet(); toast("已儲存"); reloadNews(); }
+  catch (x) { btn.disabled = false; btn.classList.remove("busy"); err.textContent = em(x); }
+}
+document.addEventListener("click", async e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const a = t.dataset.act, id = t.dataset.id;
+  if (a === "newNews") return newsEditor();
+  if (a === "editNews") return newsEditor((NEWS || []).find(x => x.id === id));
+  if (a === "delNews") {
+    if (!(await ask("確定刪除這則消息？", "刪除"))) return;
+    try { await NEWS_API.del(id); toast("已刪除"); } catch (x) { toast(em(x)); }
+    return reloadNews();
+  }
+});
+const NEWS_API = { list: () => run("adminNewsList", S.pw), save: n => run("adminSaveNews", S.pw, n), del: id => run("adminDeleteNews", S.pw, id), after: () => { render(); load(); } };
+
 /* ---------- 事件 ---------- */
 document.addEventListener("input", e => { if (e.target.id === "qe") S.mineEmp = e.target.value; });
 $("#mask").addEventListener("click", e => { if (e.target.id === "mask" && !confirmRes) closeSheet(); });
@@ -411,6 +559,13 @@ document.addEventListener("click", async e => {
   if (a === "goAdmin") { S.view = "admin"; render(); return; }
   if (a === "goHome") { S.view = "home"; render(); load(); return; }
   if (a === "reg") { const c = S.courses.find(x => x.id === id); if (c) regForm(c); return; }
+  if (a === "newsMore") { S.newsAll = !S.newsAll; render(); return; }
+  if (a === "goCourse") {
+    const el = document.getElementById("course-" + id); if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+    return;
+  }
 
   if (a === "lookup") {
     const v = ($("#qe").value || "").trim(); S.mineEmp = v;
@@ -464,6 +619,7 @@ document.addEventListener("click", async e => {
 document.addEventListener("submit", async e => {
   const f = e.target.closest("form[data-form]"); if (!f) return;
   e.preventDefault();
+  if (f.dataset.form === "news") return submitNews(f);
   const kind = f.dataset.form, fd = new FormData(f), btn = f.querySelector("[type=submit]"), err = f.querySelector(".err");
   const lock = on => { if (btn) { btn.disabled = on; btn.classList.toggle("busy", on); if (on) btn.dataset.t = btn.textContent, btn.textContent = "處理中…"; else btn.textContent = btn.dataset.t || btn.textContent; } };
 
@@ -498,7 +654,7 @@ document.addEventListener("submit", async e => {
   }
   if (kind === "course") {
     const c = {
-      id: fd.get("id"), title: fd.get("title"), when: fd.get("when"), place: fd.get("place"), cap: fd.get("cap"),
+      id: fd.get("id"), title: fd.get("title"), when: fd.get("when"), place: fd.get("place"), teacher: fd.get("teacher"), cap: fd.get("cap"),
       open: fd.get("open") === "1", levels: fd.getAll("lv"), note: fd.get("note"),
       deadline: String(fd.get("deadline") || "").replace("T", " ")
     };
