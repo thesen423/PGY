@@ -194,6 +194,31 @@ a.n-item,.u-item{cursor:pointer}
   .u-item:hover .u-go{transform:translateX(4px)}
   button.p-more:hover{box-shadow:none !important;transform:none !important;color:var(--ac)}
 }
+/* ===== 報名視窗（窄版） ===== */
+.sheet.narrow{max-width:420px;position:relative;padding:30px 24px 26px}
+@media (max-width:599px){.sheet.narrow{border-radius:18px 18px 0 0;padding-top:20px}.sheet.narrow::before{content:"";display:block;width:42px;height:4px;border-radius:99px;background:var(--ln);margin:0 auto 18px}}
+button.x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--sub);font-size:26px;line-height:1;padding:6px 10px;letter-spacing:0}
+.rf-en{font-family:"Times New Roman",Times,serif;font-size:11px;letter-spacing:.34em;color:var(--ac)}
+.rf-t{font-size:22px;margin:6px 0 14px;padding-right:30px;line-height:1.4}
+.rf-box{background:var(--chip);border-radius:8px;padding:14px 16px;display:grid;gap:9px;font-size:14px}
+.rf-box div{display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.rf-box svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--ac)}
+.rf-box .full{color:var(--tx)}
+.rf label{margin:16px 0 6px;font-size:12px}
+.rf input:not([type=radio]){background:var(--white);border:2px solid var(--ln);border-radius:8px;padding:11px 13px;transition:border-color .2s,box-shadow .2s}
+.rf input:not([type=radio]):focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(var(--g),.15)}
+.rf .g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:flex;gap:8px}
+.seg-i{flex:1;position:relative;margin:0 !important}
+.seg-i input{position:absolute;opacity:0;pointer-events:none}
+.seg-i span{display:block;text-align:center;padding:10px 0;border:2px solid var(--ln);border-radius:8px;background:var(--white);color:var(--sub);font-size:14px;letter-spacing:.08em;cursor:pointer;transition:background-color .2s,color .2s,border-color .2s,transform .12s}
+.seg-i input:checked+span{border-color:var(--ac);background:var(--ac);color:var(--acx)}
+.seg-i:active span{transform:scale(.96)}
+.seg-i input:focus-visible+span{outline:2px solid var(--ac);outline-offset:2px}
+.rf .blk{margin-top:20px;border-radius:8px}
+.rf-note{text-align:center;font-size:12px;color:var(--sub);margin-top:12px;letter-spacing:.06em}
+.old-api{background:var(--tx);color:var(--bg);border-radius:6px;padding:12px 16px;font-size:13px;line-height:1.7;margin:12px 0}
+@media (hover:hover){button.x:hover{box-shadow:none !important;transform:none !important;color:var(--tx)}}
 </style>
 </head>
 <body>
@@ -278,7 +303,7 @@ const S = { view: "home", courses: null, pw: "", admin: null, mineEmp: store.get
 /* ---------- 共用元件 ---------- */
 let tt;
 function toast(m){ const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2400); }
-function sheet(h){ $("#sheet").innerHTML = h; $("#mask").hidden = false; }
+function sheet(h, cls){ $("#sheet").className = "sheet" + (cls ? " " + cls : ""); $("#sheet").innerHTML = h; $("#mask").hidden = false; }
 function closeSheet(){ $("#mask").hidden = true; $("#sheet").innerHTML = ""; }
 let confirmRes = null;
 function ask(msg, okLabel){
@@ -300,6 +325,7 @@ async function load(){
     // 後端若還是舊版本（沒有 getHome），改用舊的 getData，至少讓課程正常顯示
     try { S.courses = await run("getData"); S.news = []; }
     catch (x) { S.courses = []; S.news = []; toast("載入失敗，請重新整理"); }
+    if (S.courses.length) S.oldApi = true;
   }
   if (S.view !== "admin") render();
 }
@@ -404,16 +430,29 @@ function render(){
 
 function regForm(c, err){
   const left = Math.max(c.cap - c.count, 0);
-  const opts = ["PGY2", "PGY1", "UGY"].map(l => `<option ${l === (store.get("lv") || "PGY2") ? "selected" : ""}>${l}</option>`).join("");
-  sheet(`<form data-form="reg" data-id="${esc(c.id)}"><h3>${esc(c.title)}</h3>
-    <div class="meta">${esc(c.when)}・${esc(c.place)}${c.teacher ? "・" + esc(c.teacher) : ""}</div>
-    ${left === 0 ? '<div class="meta warn">目前已額滿，送出後會列入候補。</div>' : ""}
-    <label>姓名</label><input name="name" required value="${esc(store.get("name"))}" autocomplete="name">
-    <label>人事號</label><input name="empId" required value="${esc(store.get("emp"))}" autocomplete="off">
-    <label>簡碼</label><input name="code" required value="${esc(store.get("code"))}" autocomplete="off">
-    <label>級別</label><select name="level">${opts}</select>
+  const tm = (String(c.when).match(/\d{1,2}:\d{2}\s*[–—~～\-至到]+\s*\d{1,2}:\d{2}/) || [""])[0];
+  const dPart = (tm ? String(c.when).replace(tm, "").trim() : "") || c.when;
+  const all = ["PGY2", "PGY1", "UGY"];
+  const allowed = c.levels.length ? all.filter(l => c.levels.indexOf(l) >= 0) : all;
+  const pref = store.get("lv"), cur = allowed.indexOf(pref) >= 0 ? pref : allowed[0];
+  const seg = allowed.map(l => `<label class="seg-i"><input type="radio" name="level" value="${l}" ${l === cur ? "checked" : ""}><span>${l}</span></label>`).join("");
+  sheet(`<form data-form="reg" data-id="${esc(c.id)}" class="rf">
+    <button type="button" class="x" data-act="closeSheet" aria-label="關閉">×</button>
+    <div class="rf-en">REGISTRATION</div>
+    <h3 class="rf-t">${esc(c.title)}</h3>
+    <div class="rf-box">
+      <div>${ICON.cal}<span>${esc(dPart)}${tm ? "　" + esc(tm) : ""}</span></div>
+      <div>${ICON.pin}<span>${esc(c.place)}</span></div>
+      ${c.teacher ? `<div>${ICON.user}<span>${esc(c.teacher)}</span></div>` : ""}
+      <div>${ICON.seat}<span class="${left ? "" : "full"}">${left ? "剩餘 " + left + " 個名額" : "已額滿，送出後列入候補"}</span></div>
+    </div>
+    <label>姓名</label><input name="name" required value="${esc(store.get("name"))}" autocomplete="name" placeholder="請輸入姓名">
+    <div class="g2"><div><label>人事號</label><input name="empId" required value="${esc(store.get("emp"))}" autocomplete="off"></div>
+    <div><label>簡碼</label><input name="code" required value="${esc(store.get("code"))}" autocomplete="off"></div></div>
+    <label>級別${c.levels.length ? "（本課程限定）" : ""}</label><div class="seg">${seg}</div>
     <div class="err">${esc(err || "")}</div>
-    <div class="acts"><button type="button" class="ghost" style="flex:1" data-act="closeSheet">取消</button><button type="submit" style="flex:2">送出報名</button></div></form>`);
+    <button type="submit" class="blk">${left ? "送出報名" : "登記候補"}</button>
+    <div class="rf-note">送出後可到「我的報名」用人事號查詢或取消</div></form>`, "narrow");
 }
 
 /* ---------- 管理端 ---------- */
@@ -427,7 +466,8 @@ function loginHtml(){
 function adminHtml(){
   const L = S.admin;
   let h = `<div class="row" style="margin-bottom:6px"><h2>管理後台</h2><div class="acts" style="margin:0">
-    <button class="sm" data-act="newCourse">＋ 新增課程</button><button class="sm ghost" data-act="goHome">報名頁</button><button class="sm ghost" data-act="adminOut">登出</button></div></div>`;
+    <button class="sm" data-act="newCourse">＋ 新增課程</button><button class="sm ghost" data-act="goHome">報名頁</button><button class="sm ghost" data-act="adminOut">登出</button></div></div>`
+    + (S.oldApi ? '<div class="old-api">注意：目前連線的 Apps Script 後端還是舊版本，課程導師、最新消息不會儲存。請到 Apps Script 按「部署 → 管理部署 → 鉛筆圖示 → 版本選『新版本』→ 部署」。</div>' : "");
   if (!L) return h + '<div class="sk"></div><div class="sk"></div>';
   if (!L.length) return h + '<div class="card meta">還沒有課程，按右上角「新增課程」開始。</div>';
   const total = L.reduce((a, c) => a + c.regs.filter(r => r.status !== "已取消").length, 0);
@@ -454,6 +494,7 @@ function adminHtml(){
 async function loadAdmin(){
   try {
     S.admin = await run("adminList", S.pw);
+    S.oldApi = S.admin.length > 0 && !("teacher" in S.admin[0]);
     run("adminNewsList", S.pw).then(n => { NEWS = n; if (S.view === "admin") render(); }, () => { NEWS = "err"; if (S.view === "admin") render(); });
   }
   catch (e) { toast(em(e)); if (/密碼/.test(em(e))) S.pw = ""; S.admin = null; }
@@ -647,7 +688,7 @@ document.addEventListener("submit", async e => {
         <div class="meta" style="margin-top:10px">之後可到「我的報名」用人事號查詢或取消。</div>
         ${calHtml(c)}
         <div class="meta" style="margin-top:14px">如有問題請洽${esc(CONTACT)}</div>
-        <button class="blk" data-act="closeSheet">完成</button></div>`);
+        <button class="blk" data-act="closeSheet">完成</button></div>`, "narrow");
       load();
     } catch (x) { lock(false); err.textContent = em(x); }
     return;
