@@ -1043,7 +1043,7 @@ function cardHtml(c, idx){
     ${hasRo && open ? `<div class="r-roster">${rosterHtml(c)}</div>` : ""}
   </article>`;
 }
-const LEVELS = ["PGY2", "PGY1", "UGY"];
+const LEVELS = ["PGY1", "PGY2", "UGY"];
 const fitLv = (c, lv) => lv === "all" || !c.levels.length || c.levels.indexOf(lv) >= 0;   // 不限級別的課程，每個級別都看得到
 const byStatus = (list, f) => f === "open" ? list.filter(c => c.open) : f === "closed" ? list.filter(c => !c.open) : list;
 function filtered(){
@@ -1058,7 +1058,7 @@ function coursesHtml(){
   const inLv = cs.filter(c => fitLv(c, S.lvf)), inSt = byStatus(cs, S.filter);
   const n = { all: inLv.length, open: inLv.filter(c => c.open).length, closed: inLv.filter(c => !c.open).length };
   const fl = [["all", "全部"], ["open", "報名中"], ["closed", "已截止"]].map(([v, l]) => `<label class="seg-i"><input type="radio" name="filter" value="${v}" ${v === S.filter ? "checked" : ""}><span>${l} ${n[v]}</span></label>`).join("");
-  const lf = [["all", "所有級別"]].concat(LEVELS.map(l => [l, l])).map(([v, l]) => `<label class="seg-i lvf"><input type="radio" name="lvf" value="${v}" ${v === S.lvf ? "checked" : ""}><span>${l}${v === "all" ? "" : " " + inSt.filter(c => fitLv(c, v)).length}</span></label>`).join("");
+  const lf = [["all", "所有級別"]].concat(LEVELS.map(l => [l, l])).map(([v, l]) => `<label class="seg-i lvf"><input type="radio" name="lvf" value="${v}" ${v === S.lvf ? "checked" : ""}><span>${l}</span></label>`).join("");
   const shown = list.slice((S.page - 1) * PER, S.page * PER);
   let h = `<section id="courses"><div class="sec-h"><div class="ttl"><span class="p-en">COURSES</span><span class="p-zh">課程列表</span></div><div class="fbar"><div class="filters seg">${fl}</div><span class="fsep"></span><div class="filters seg">${lf}</div></div></div>
     ${S.lvf !== "all" ? `<div class="lv-hint">${ICON.user}顯示 <b>${esc(S.lvf)}</b> 可報名的課程（含不限級別），共 ${list.length} 門</div>` : ""}`;
