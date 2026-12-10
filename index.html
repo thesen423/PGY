@@ -792,6 +792,29 @@ form[data-form=reg] label{margin-top:12px}
 .cvw{box-sizing:border-box;height:var(--h-sm);min-height:0;padding:2px;display:inline-flex;align-items:center}
 .cvw .cv-i span{height:28px;min-height:28px}
 .c-prog-t{gap:8px}
+/* 全部不用粗體 */
+*,*::before,*::after{font-weight:400 !important}
+/* 置中：切換鈕、下拉鈕、選項 */
+.cvw{align-items:center;justify-content:center}
+.cv-i{display:flex;align-items:center;justify-content:center;height:100%;flex:1}
+.cv-i span{display:flex;align-items:center;justify-content:center;width:100%;line-height:1}
+.dd-btn{position:relative;justify-content:center;text-align:center;padding-left:34px;padding-right:34px}
+.dd-btn .dd-ar{position:absolute;right:12px;top:50%;margin-top:-9px}
+.dd-btn .dd-v{flex:0 1 auto;justify-content:center}
+.dd.sm .dd-btn{padding-left:30px;padding-right:30px}
+.dd-o.sel::after{content:none !important;display:none}
+.dd-panel .dd-o{justify-content:center;text-align:center}
+.dd-panel .dd-o .dd-cnt{margin-left:8px}
+.sec-h .fbar .cvw{align-self:stretch;height:auto;min-height:var(--h-sm)}
+.sec-h .fbar .dd-btn{height:100%;min-height:var(--h-sm)}
+.sec-h .fbar .cvw{height:var(--h-ctl);min-height:0;padding:2px;box-sizing:border-box;align-self:center}
+.sec-h .fbar .cv-i span{height:36px;min-height:0}
+.sec-h .fbar .dd-btn{height:var(--h-ctl);min-height:0}
+.qb{align-items:center}
+.dd-panel .dd-o{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.dd-panel .dd-o .dd-ot{grid-column:2}
+.dd-panel .dd-o .dd-cnt{grid-column:3;justify-self:start;margin-left:8px}
+.cvw .cv-i{margin:0 !important;padding:0}
 </style>
 </head>
 <body>
@@ -834,7 +857,7 @@ function ddHtml(o){
   const lab = x => esc_(x[1]) + (x[2] != null ? `<em class="dd-cnt">${x[2]}</em>` : "");
   return `<div class="dd ${o.cls || ""}" data-dd="${esc_(o.name)}"><input type="hidden" name="${esc_(o.name)}" value="${esc_(cur ? o.value : "")}">
     <button type="button" class="dd-btn" aria-haspopup="listbox" aria-expanded="false">${o.label ? `<span class="dd-lb">${esc_(o.label)}</span>` : ""}<span class="dd-v ${cur ? "" : "dd-ph"}">${cur ? lab(cur) : esc_(o.placeholder || "請選擇")}</span><svg class="dd-ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="dd-panel" role="listbox">${o.items.map((x, i) => `<button type="button" class="dd-o ${cur && x[0] === o.value ? "sel" : ""}" role="option" data-v="${esc_(x[0])}" style="--i:${i}">${lab(x)}</button>`).join("")}</div></div>`;
+    <div class="dd-panel" role="listbox">${o.items.map((x, i) => `<button type="button" class="dd-o ${cur && x[0] === o.value ? "sel" : ""}" role="option" data-v="${esc_(x[0])}" style="--i:${i}"><span class="dd-ot">${esc_(x[1])}</span>${x[2] != null ? `<em class="dd-cnt">${x[2]}</em>` : ""}</button>`).join("")}</div></div>`;
 }
 function ddClose(except){ document.querySelectorAll(".dd.open").forEach(d => { if (d !== except) { d.classList.remove("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); } }); }
 document.addEventListener("click", e => {
@@ -844,7 +867,7 @@ document.addEventListener("click", e => {
     const d = o.closest(".dd"), inp = d.querySelector("input[type=hidden]");
     inp.value = o.dataset.v;
     d.querySelectorAll(".dd-o").forEach(x => x.classList.toggle("sel", x === o));
-    const v = d.querySelector(".dd-v"); v.innerHTML = o.innerHTML; v.classList.remove("dd-ph");
+    const v = d.querySelector(".dd-v"); v.innerHTML = o.innerHTML.replace(/<span class="dd-ot">([\s\S]*?)<\/span>/, "$1"); v.classList.remove("dd-ph");
     d.classList.remove("open"); d.querySelector(".dd-btn").setAttribute("aria-expanded", "false"); d.querySelector(".dd-btn").focus({ preventScroll: true });
     d.dispatchEvent(new CustomEvent("ddchange", { bubbles: true, detail: { name: inp.name, value: inp.value } }));
     return;
