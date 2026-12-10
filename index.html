@@ -747,6 +747,51 @@ a.n-item,.u-item{cursor:pointer}
 .navbar .nav.shrink .brand-pgy img{height:32px}
 @media (max-width:860px){.navbar .nav.shrink .brand-pgy img{height:28px}}
 .dd.sm{padding:0;font-size:inherit;letter-spacing:inherit}
+/* ===== 統一字型、字級、粗細與元件高度（放在最後，覆蓋前面的設定） ===== */
+:root{
+  --font:"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --en:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,"Microsoft JhengHei","微軟正黑體","Noto Sans TC",sans-serif;
+  --fs-xs:12px;--fs-sm:14px;--fs-md:16px;--fs-lg:18px;--fs-xl:22px;
+  --h-ctl:44px;--h-sm:36px;--h-tag:28px;
+}
+body{font-weight:400;font-size:var(--fs-md);font-variant-numeric:tabular-nums}
+/* 粗體：標題與重要項目 */
+h1,h2,h3,h4,b,strong,th,label,button,.btn,.chip,.p-zh,.p-en,.kicker,.rf-en,.dblk,.brand b,.cd-n,.qb b,.dd-v,.c-dl b,.cal-t b,.cal-day-h b,.nx-t,.slidenav [data-sn]{font-weight:700}
+input,select,textarea,.meta,.rf-note,.r-info span,.dd-o{font-weight:400}
+/* 字級階層：12 / 14 / 16 / 18 / 22 */
+h3,.rf-t,.r-t h3{font-size:var(--fs-lg);line-height:1.45}
+h2{font-size:var(--fs-xl)}
+.meta,.r-info,.r-note,.rf-note,.dd-o,.qb,.c-prog-t,.cal-n,.q-hint,.lv-hint,label{font-size:var(--fs-sm)}
+.p-en,.rf-en,.cal-t .p-en,.dd-lb,.lv,.chip,.ce,.cal-w span,.cal-lg,.c-dl small,.ro-tg{font-size:var(--fs-xs)}
+.qb b,.c-prog-t b,.cal-n b,.cal-t b{font-size:var(--fs-md)}
+.dblk b{font-size:28px}
+/* 元件高度一致：一般 44px、小型 36px、標籤 28px */
+button,.btn,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,.dd-btn,.seg-i span{min-height:var(--h-ctl);box-sizing:border-box}
+button,.btn,.dd-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding-top:0;padding-bottom:0}
+.dd-btn{justify-content:space-between}
+input:not([type=checkbox]):not([type=radio]),select{height:var(--h-ctl);padding-top:0;padding-bottom:0}
+textarea{min-height:88px}
+.seg-i span{display:flex;align-items:center;justify-content:center;padding-top:0;padding-bottom:0}
+button.sm,.btn.sm,.dd.sm .dd-btn,.cv-i span,.filters .seg-i span,.pager button{min-height:var(--h-sm);height:var(--h-sm)}
+.cvw{min-height:var(--h-sm);box-sizing:content-box}
+.icon-btn{min-height:0;width:40px;height:40px;padding:0}
+.dd-o{min-height:var(--h-sm);padding-top:0;padding-bottom:0}
+.chip,.lv,.qb,.dd-cnt{display:inline-flex;align-items:center;box-sizing:border-box}
+.chip,.lv,.qb{height:var(--h-tag);padding-top:0;padding-bottom:0}
+.dd-cnt{height:22px;padding:0 7px}
+.plain,.ro-tg,.q-link,.x,.gc-go,.ce,.cd,.wt,.sl-btn,.xs-btn,.sw,.dd-o{min-height:0}
+.plain,.ro-tg,.q-link{height:auto}
+.x{width:40px;height:40px;padding:0}
+/* 報名視窗：單層 */
+.rf-info{display:grid;gap:8px;padding:14px 16px;border-radius:14px;background:var(--acs);font-size:var(--fs-sm);margin-bottom:14px}
+.rf-info span{display:flex;align-items:center;gap:10px}
+.rf-info svg{width:16px;height:16px;flex:none;color:var(--ac)}
+.rf-info .ok{color:var(--ac);font-weight:700}
+.rf-act{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:6px}
+form[data-form=reg] label{margin-top:12px}
+.cvw{box-sizing:border-box;height:var(--h-sm);min-height:0;padding:2px;display:inline-flex;align-items:center}
+.cvw .cv-i span{height:28px;min-height:28px}
+.c-prog-t{gap:8px}
 </style>
 </head>
 <body>
@@ -1295,7 +1340,7 @@ document.addEventListener("change", async e => {
 });
 
 /* ================= 管理：主視覺樣式＋相片輪播 ================= */
-const HERO_OPTS = [["landscape", "綠色風景"], ["skyline", "醫院天際線"], ["ecg", "心電圖光暈"], ["photos", "相片輪播"]];
+const HERO_OPTS = [["landscape", "綠色風景"], ["skyline", "醫院天際線"], ["ecg", "心電圖"], ["photos", "相片輪播"]];
 function heroAdminHtml(cur, photos){
   cur = HERO_OPTS.some(o => o[0] === cur) ? cur : "landscape";
   let h = `<div class="card theme-admin hero-admin"><h2>主視覺</h2><div class="meta" style="margin-top:4px">報名頁最上方的大圖，點選立即生效</div>
@@ -1420,7 +1465,7 @@ function themeBadge(t){
 }
 function themeYearMark(t){ return t === "xmas" ? HOLLY : ""; }
 function themeKicker(t){ return t === "cny" ? '<span class="chun"><b>春</b></span>' : ""; }
-/* ================= 主視覺背景：醫院天際線、心電圖光暈、相片輪播 ================= */
+/* ================= 主視覺背景：醫院天際線、心電圖、相片輪播 ================= */
 const HERO_STYLES = ["landscape", "skyline", "ecg", "photos"];
 const SKY = (() => {
   const r = seeded(29); let back = "", front = "", win = "";
@@ -1840,48 +1885,21 @@ function goCourse(id){
 }
 
 /* ---------- 報名表 ---------- */
-const REG_STEPS = ["確認課程", "填寫資料", "確認送出"];
 function regForm(c, err){
   const left = Math.max(c.cap - c.count, 0), w = whenParts(c);
   const all = ["PGY2", "PGY1", "UGY"], allowed = c.levels.length ? all.filter(l => c.levels.indexOf(l) >= 0) : all;
   const pref = store.get("lv"), cur = allowed.indexOf(pref) >= 0 ? pref : allowed[0];
   const seg = allowed.map(l => `<label class="seg-i"><input type="radio" name="level" value="${l}" ${l === cur ? "checked" : ""}><span>${l}</span></label>`).join("");
-  sheet(`<form data-form="reg" data-id="${esc(c.id)}" data-step="0" novalidate><button type="button" class="x" data-act="closeSheet" aria-label="關閉">×</button>
+  sheet(`<form data-form="reg" data-id="${esc(c.id)}" novalidate><button type="button" class="x" data-act="closeSheet" aria-label="關閉">×</button>
     <div class="rf-en">REGISTRATION</div><h3 class="rf-t">${esc(c.title)}</h3>
-    ${stepsHtml(REG_STEPS, 0)}
-    <section class="stp on" data-s="0">
-      <div class="rf-box"><div>${ICON.cal}<span>${esc(w.raw)}</span></div><div>${ICON.pin}<span>${esc(c.place)}</span></div>
-        ${c.teacher ? `<div>${ICON.user}<span>${esc(c.teacher)}</span></div>` : ""}<div>${ICON.seat}<span>${left ? "剩餘 " + left + " 個名額" : "已額滿，送出後列入候補"}</span></div></div>
-      <label>級別${c.levels.length ? "（本課程限定）" : ""}</label><div class="seg fixed">${seg}</div>
-    </section>
-    <section class="stp" data-s="1">
-      <label>姓名</label><input name="name" value="${esc(store.get("name"))}" autocomplete="name" placeholder="請輸入姓名">
-      <div class="grid2"><div><label>人事號</label><input name="empId" value="${esc(store.get("emp"))}" autocomplete="off"></div>
-      <div><label>簡碼</label><input name="code" value="${esc(store.get("code"))}" autocomplete="off"></div></div>
-    </section>
-    <section class="stp" data-s="2"><dl class="rv"></dl><div class="rf-note">送出後可到「我的報名」用人事號查詢或取消</div></section>
+    <div class="rf-info"><span>${ICON.cal}${esc(w.raw)}</span><span>${ICON.pin}${esc(c.place)}</span>${c.teacher ? `<span>${ICON.user}${esc(c.teacher)}</span>` : ""}<span class="${left ? "ok" : ""}">${ICON.seat}${left ? "剩餘 " + left + " 個名額" : "已額滿，送出後列入候補"}</span></div>
+    <label>級別${c.levels.length ? "（本課程限定）" : ""}</label><div class="seg fixed">${seg}</div>
+    <label>姓名</label><input name="name" value="${esc(store.get("name"))}" autocomplete="name" placeholder="請輸入姓名">
+    <div class="grid2"><div><label>人事號</label><input name="empId" value="${esc(store.get("emp"))}" autocomplete="off"></div>
+    <div><label>簡碼</label><input name="code" value="${esc(store.get("code"))}" autocomplete="off"></div></div>
     <div class="err">${esc(err || "")}</div>
-    <div class="st-nav"><button type="button" class="ghost" data-act="stPrev">取消</button><button type="button" class="jelly" data-act="stNext">下一步 →</button><button type="submit" class="jelly" hidden>${left ? "送出報名" : "登記候補"}</button></div></form>`, "narrow");
-}
-function regGo(f, i){
-  const cur = +f.dataset.step, err = f.querySelector(".err");
-  if (i > cur && cur === 1) {
-    const lb = { name: "姓名", empId: "人事號", code: "簡碼" }, miss = ["name", "empId", "code"].find(n => !f[n].value.trim());
-    if (miss) { err.textContent = "請填寫" + lb[miss]; f[miss].focus(); return; }
-  }
-  err.textContent = "";
-  f.dataset.step = i;
-  f.querySelectorAll(".stp").forEach(s => { const on = +s.dataset.s === i; s.classList.toggle("on", on); s.classList.toggle("back", on && i < cur); });
-  setStep(f, i);
-  if (i === 2) {
-    const c = S.courses.find(x => x.id === f.dataset.id), lv = (f.querySelector("[name=level]:checked") || {}).value || "";
-    const row = (k, v) => `<dt>${k}</dt><dd>${esc(v)}</dd>`;
-    f.querySelector(".rv").innerHTML = row("課程", c.title) + row("時間", c.when) + row("地點", c.place) + row("級別", lv) + row("姓名", f.name.value.trim()) + row("人事號", f.empId.value.trim()) + row("簡碼", f.code.value.trim());
-  }
-  const [prev, next, sub] = f.querySelectorAll(".st-nav button");
-  prev.textContent = i === 0 ? "取消" : "← 上一步";
-  next.hidden = i === 2; sub.hidden = i !== 2;
-  if (i === 1) setTimeout(() => { const e = ["name", "empId", "code"].map(n => f[n]).find(x => !x.value.trim()) || f.name; e.focus({ preventScroll: true }); }, 120);
+    <div class="rf-act"><button type="button" class="ghost" data-act="closeSheet">取消</button><button type="submit" class="jelly">${left ? "送出報名" : "登記候補"}</button></div>
+    <div class="rf-note">送出後可到「我的報名」用人事號查詢或取消</div></form>`, "narrow");
 }
 
 /* ---------- 課程花絮（資訊面板滑上） ---------- */
@@ -1977,7 +1995,6 @@ document.addEventListener("click", async e => {
     if (matchMedia("(max-width:860px)").matches || e.target.closest(".ce")) { const l = $("#cal-day"); if (l) l.scrollIntoView({ behavior: "smooth", block: "start" }); }
     return;
   }
-  if (a === "stNext" || a === "stPrev") { const f = t.closest("form"), s = +f.dataset.step; if (a === "stPrev" && s === 0) return closeSheet(); return regGo(f, s + (a === "stNext" ? 1 : -1)); }
   if (a === "xsOpen") { const b = t.closest(".xs"), x = $("#xq"); if (!b.classList.contains("open")) { b.classList.add("open"); setTimeout(() => x.focus(), 120); } else if (!x.value.trim()) b.classList.remove("open"); else x.focus(); return; }
   if (a === "clearQ") { S.q = ""; const x = $("#xq"); if (x) { x.value = ""; x.closest(".xs").classList.remove("open"); } S.page = 1; renderCourses(); return; }
   if (a === "viewPhoto") { e.stopPropagation(); return viewPhoto(Number(t.dataset.i)); }
@@ -2037,16 +2054,17 @@ document.addEventListener("submit", async e => {
   const kind = f.dataset.form, fd = new FormData(f), btn = f.querySelector("[type=submit]"), err = f.querySelector(".err");
   const lock = on => { if (btn) { btn.disabled = on; btn.classList.toggle("busy", on); if (on) btn.dataset.t = btn.textContent, btn.textContent = "處理中…"; else btn.textContent = btn.dataset.t || btn.textContent; } };
   if (kind === "reg") {
-    if (+f.dataset.step < 2) return regGo(f, +f.dataset.step + 1);   // 按 Enter 時先走到下一步
     const c = S.courses.find(x => x.id === f.dataset.id);
     const d = { courseId: c.id, name: String(fd.get("name")).trim(), empId: String(fd.get("empId")).trim(), code: String(fd.get("code")).trim(), level: fd.get("level") };
+    const miss = [["name", "姓名"], ["empId", "人事號"], ["code", "簡碼"]].find(([k]) => !d[k]);
+    if (miss) { err.textContent = "請填寫" + miss[1]; f[miss[0]].focus(); return; }
     lock(true);
     try {
       const r = await run("register", d);
       if (!r.ok) { lock(false); err.textContent = r.msg; return; }
       store.set("name", d.name); store.set("emp", d.empId); store.set("code", d.code); store.set("lv", d.level); S.mineEmp = d.empId;
       const ok = r.status === "正取";
-      sheet(`${stepsHtml(REG_STEPS, 2, true)}<div class="big"><div class="stamp ${ok ? "" : "w"}">${ok ? "正取" : "候補"}</div><h2>${ok ? "報名成功" : "已列入候補"}</h2>
+      sheet(`<div class="big"><div class="stamp ${ok ? "" : "w"}">${ok ? "正取" : "候補"}</div><h2>${ok ? "報名成功" : "已列入候補"}</h2>
         <div class="meta">${esc(c.title)}・${esc(d.name)}</div>
         <div style="margin-top:8px;color:${ok ? "var(--ac)" : "var(--tx)"}">${ok ? "你是正取" : "候補第 " + (r.pos - r.cap) + " 位"}</div>
         <div class="meta" style="margin-top:8px">之後可到「我的報名」用人事號查詢或取消。</div>
