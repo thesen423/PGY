@@ -815,6 +815,135 @@ form[data-form=reg] label{margin-top:12px}
 .dd-panel .dd-o .dd-ot{grid-column:2}
 .dd-panel .dd-o .dd-cnt{grid-column:3;justify-self:start;margin-left:8px}
 .cvw .cv-i{margin:0 !important;padding:0}
+/* ===== 課程卡對齊 ===== */
+.course .r-t{display:block}
+.course .r-t h3{margin:0}
+.course .c-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px}
+.course .c-tags .chip,.course .c-tags .lv{height:var(--h-tag);margin:0}
+.course .c-prog-t{display:flex;align-items:center;justify-content:flex-start;gap:6px;flex-wrap:wrap}
+.course .c-prog-t .qb{height:var(--h-tag)}
+.course .c-prog-t .avs{margin-right:2px}
+/* 月曆：課程一律同一樣式 */
+.cd.has{background:rgba(var(--g),.07)}
+.ce,.ce.x{background:var(--ac);color:#fff;max-width:100%}
+.cd.past.has{opacity:1}
+/* ===== 下拉選單：靠左對齊、不留白 ===== */
+.dd-btn,.dd.sm .dd-btn{justify-content:flex-start;text-align:left;padding-left:16px;padding-right:36px}
+.dd-btn .dd-v{justify-content:flex-start}
+.dd-panel{left:0;right:auto;min-width:100%;width:max-content;padding:6px}
+.dd-panel .dd-o{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;padding-left:12px;padding-right:12px;width:100%}
+.dd-panel .dd-o .dd-ot{grid-column:auto}
+.dd-panel .dd-o .dd-cnt{margin-left:auto}
+@media (min-width:1081px){.course{grid-template-columns:84px minmax(0,1fr) 320px 168px}}
+@media (min-width:861px){.course .c-prog-t{flex-wrap:nowrap}}
+@media (max-width:1080px) and (min-width:861px){.course{grid-template-columns:76px minmax(0,1fr) 310px}}
+.course .c-prog-t .avs{margin:0 0 0 4px}
+/* 課程名稱：輸入框＋帶入既有名稱 */
+.title-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.title-f .dd.pick .dd-btn{height:var(--h-ctl);min-height:0;white-space:nowrap}
+.title-f .dd.pick .dd-panel{left:auto;right:0;max-width:min(520px,80vw)}
+.title-f .dd.pick .dd-o .dd-ot{white-space:normal;text-align:left}
+@media (max-width:560px){.title-f{grid-template-columns:1fr}.title-f .dd.pick .dd-panel{left:0;right:auto}}
+/* ===== 頁尾聯絡資訊 ===== */
+.site-foot{margin-top:56px;border-top:1px solid var(--ln);padding:32px 4px 0;color:var(--tx);text-align:left;letter-spacing:.04em}
+.sf-main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,.7fr);gap:32px;align-items:start}
+.sf-brand{display:flex;gap:16px;align-items:center}
+.sf-brand img{height:56px;width:auto;flex:none}
+.sf-org{font-size:var(--fs-md)}
+.sf-dept{font-size:var(--fs-sm);color:var(--ac);margin-top:2px}
+.sf-en{font-family:var(--en);font-size:var(--fs-xs);color:var(--sub);letter-spacing:.12em;margin-top:4px}
+.sf-col h4{font-size:var(--fs-xs);color:var(--sub);letter-spacing:.24em;margin:0 0 12px}
+.sf-it{display:flex;gap:12px;align-items:flex-start;color:var(--tx);text-decoration:none;padding:6px 0;font-size:var(--fs-sm);line-height:1.5}
+.sf-it svg{width:18px;height:18px;flex:none;color:var(--ac);margin-top:2px}
+.sf-it small{display:block;font-size:var(--fs-xs);color:var(--sub);letter-spacing:.1em}
+.sf-it:hover span{color:var(--ac)}
+.sf-ln{display:block;color:var(--tx);font-size:var(--fs-sm);padding:6px 0;cursor:pointer;text-decoration:none}
+.sf-ln:hover{color:var(--ac)}
+.sf-bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:28px;padding:16px 0 8px;border-top:1px solid var(--ln);font-size:var(--fs-xs);color:var(--sub)}
+@media (max-width:860px){.sf-main{grid-template-columns:1fr 1fr}.sf-brand{grid-column:1/-1}}
+@media (max-width:560px){.sf-main{grid-template-columns:1fr;gap:22px}.sf-bar{flex-direction:column;gap:4px}}
+/* ===== 管理後台分頁 ===== */
+.adm-tabs{display:inline-flex;position:relative;padding:3px;border-radius:999px;background:var(--glass);border:2px solid var(--glass-b);margin:0 0 18px}
+.adm-tabs button{position:relative;z-index:1;background:none;border:0;box-shadow:none;color:var(--sub);min-height:38px;height:38px;padding:0 20px;border-radius:999px}
+.adm-tabs button.on{color:#fff}
+/* ===== 成效分析 ===== */
+.ana-h{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.ana-h .p-en{font-size:var(--fs-xs);letter-spacing:.34em;color:var(--ac)}
+.ana-h h2{margin:4px 0 0;display:flex;align-items:baseline;gap:12px}
+.ana-h h2 small{font-size:var(--fs-sm);color:var(--sub)}
+.ana-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ana-k .kpi em{display:block;font-style:normal;font-size:var(--fs-xs);color:var(--sub);margin-top:4px}
+.ana-g{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
+.ana-card{padding:18px 20px;border-radius:22px;margin-bottom:16px}
+.ana-card h3{font-size:var(--fs-md);margin:0 0 14px;display:flex;align-items:baseline;gap:10px}
+.ana-card h3 small{font-size:var(--fs-xs);color:var(--sub)}
+.ana-tr{display:flex;align-items:flex-end;gap:10px;height:190px;overflow-x:auto;padding-top:18px}
+.tr-c{flex:1 0 42px;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%}
+.tr-bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:4px}
+.tr-bars i{position:relative;width:14px;border-radius:5px 5px 2px 2px;min-height:2px}
+.tr-bars i span{position:absolute;top:-17px;left:50%;transform:translateX(-50%);font-size:11px;font-style:normal;color:var(--sub)}
+.b1{background:rgba(var(--g),.3)}.b2{background:var(--ac)}
+.tr-c small{font-size:var(--fs-xs);color:var(--sub);font-family:var(--en)}
+.ana-lg{display:flex;gap:16px;justify-content:flex-end;font-size:var(--fs-xs);color:var(--sub);margin-top:10px}
+.ana-lg span{display:inline-flex;align-items:center;gap:6px}.ana-lg i{width:10px;height:10px;border-radius:3px}
+.hb{display:grid;grid-template-columns:56px minmax(0,1fr) 36px 40px;align-items:center;gap:10px;padding:8px 0;font-size:var(--fs-sm)}
+.hb div{height:12px;border-radius:6px;background:rgba(var(--g),.1);overflow:hidden}.hb div i{display:block;height:100%;background:var(--ac);border-radius:6px}
+.hb b{text-align:right;font-family:var(--en)}.hb small{color:var(--sub);font-size:var(--fs-xs);text-align:right}
+.tbl-wrap{overflow-x:auto}
+.ana-t{width:100%;border-collapse:collapse;font-size:var(--fs-sm)}
+.ana-t th{font-size:var(--fs-xs);color:var(--sub);text-align:left;padding:8px 10px;border-bottom:1px solid var(--ln);white-space:nowrap;letter-spacing:.08em}
+.ana-t td{padding:10px;border-bottom:1px solid var(--ln);vertical-align:middle}
+.ana-t td:not(:first-child),.ana-t th:not(:first-child){text-align:right;white-space:nowrap}
+.ana-t td small.ext{display:block;font-size:var(--fs-xs);color:var(--sub)}
+.ana-t .ub{display:inline-block;width:60px;height:8px;border-radius:4px;background:rgba(var(--g),.12);margin-right:8px;vertical-align:middle;overflow:hidden}
+.ana-t .ub i{display:block;height:100%;background:var(--ac)}
+.ana-foot{font-size:var(--fs-xs);color:var(--sub);line-height:1.7;margin:4px 4px 0}
+@media (max-width:860px){.ana-g{grid-template-columns:1fr}}
+/* ===== 學員紀錄 ===== */
+.stu-q{margin-bottom:12px}
+.stu-list{border-radius:22px;padding:6px 0;overflow:hidden}
+.stu{border-bottom:1px solid var(--ln)}.stu:last-child{border-bottom:0}
+.stu-h{width:100%;display:flex !important;justify-content:flex-start !important;align-items:center;gap:10px;background:none;border:0;box-shadow:none;border-radius:0;padding:10px 18px !important;min-height:60px !important;height:auto;color:var(--tx);text-align:left}
+.stu-h:hover{background:rgba(var(--g),.05)}
+.stu-av{width:34px;height:34px;border-radius:50%;background:var(--acs);color:var(--ac);display:grid;place-items:center;flex:none}
+.stu-n{flex:1;min-width:0;display:flex;flex-direction:column}
+.stu-n small{font-size:var(--fs-xs);color:var(--sub)}
+.stu-last{font-size:var(--fs-xs);color:var(--sub);min-width:72px;text-align:right}
+.stu-ar{color:var(--sub);width:14px}
+.stu-t{margin:0 18px 14px;width:calc(100% - 36px)}
+.stu-t td:nth-child(2),.stu-t th:nth-child(2),.stu-t td:nth-child(3),.stu-t th:nth-child(3){text-align:left}
+.stu-t tr.x td{color:var(--sub)}
+.st-b{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:6px;font-size:var(--fs-xs)}
+.st-b.ok{background:rgba(var(--g),.12);color:var(--ac)}.st-b.w{background:rgba(var(--ink),.07)}.st-b.x{border:1px dashed var(--ln);color:var(--sub)}
+@media (max-width:700px){.stu-h{flex-wrap:wrap}.stu-n{flex-basis:calc(100% - 48px)}.stu-last{margin-left:auto}.stu-t{display:block;overflow-x:auto}}
+/* ===== 列印／存 PDF：只印分析內容 ===== */
+@media print{
+  html.printing body *{visibility:hidden}
+  html.printing #ana-print,html.printing #ana-print *{visibility:visible}
+  html.printing #ana-print{position:absolute;left:0;top:0;width:100%}
+  html.printing .ana-acts{display:none}
+  html.printing .glass{box-shadow:none;background:#fff;border:1px solid #ddd}
+  html.printing .ana-card{break-inside:avoid}
+}
+.stu .stu-h,.stu .stu-h:hover,.stu .stu-h:focus,.stu .stu-h:active{background:transparent !important;color:var(--tx) !important;box-shadow:none !important;transform:none !important;border:0 !important}
+.stu .stu-h:hover{background:rgba(var(--g),.05) !important}
+.stu.open .stu-h{background:rgba(var(--g),.06) !important}
+.stu .stu-h:focus-visible{outline:2px solid rgba(var(--g),.4);outline-offset:-2px}
+@media (max-width:700px){
+  .stu-t,.stu-t tbody,.stu-t tr,.stu-t td{display:block;width:auto}
+  .stu-t{margin:0 14px 12px}
+  .stu-t thead{display:none}
+  .stu-t tr{padding:10px 0;border-bottom:1px solid var(--ln);display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+  .stu-t td{border:0;padding:0;text-align:left !important;white-space:normal !important}
+  .stu-t td:nth-child(1){grid-column:1;color:var(--sub);font-size:var(--fs-xs)}
+  .stu-t td:nth-child(4){grid-column:2;justify-self:end}
+  .stu-t td:nth-child(2){grid-column:1/-1}
+  .stu-t td:nth-child(3),.stu-t td:nth-child(5),.stu-t td:nth-child(6){grid-column:1/-1;font-size:var(--fs-xs);color:var(--sub)}
+  .stu-t td:nth-child(5):not(:empty)::before{content:"報名 "}
+  .stu-t td:nth-child(6):not(:empty)::before{content:"取消 "}
+  .stu-t td:nth-child(6):empty{display:none}
+}
+@media (max-width:700px){.stu-t td:nth-child(4){grid-row:1}}
 </style>
 </head>
 <body>
@@ -1022,6 +1151,8 @@ function odoPaint(el, v, instant){
 /* ================= 共用：工具 ================= */
 const YEAR = 2026;
 const CONTACT = "教學部聯絡人　分機 #57427";
+// 頁尾聯絡資訊（要修改請改這裡）
+const ORG = { name: "奇美醫療財團法人奇美醫院", dept: "教學部", en: "Chi Mei Medical Center", tel: "(06) 281-2811", ext: "57427", telHref: "tel:+88662812811,57427", addr: "710 臺南市永康區中華路 901 號", map: "https://www.google.com/maps/search/?api=1&query=%E5%A5%87%E7%BE%8E%E9%86%AB%E9%99%A2+%E6%B0%B8%E5%BA%B7%E5%8D%80%E4%B8%AD%E8%8F%AF%E8%B7%AF901%E8%99%9F", email: "" };
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const em = e => (e && e.message) ? String(e.message).replace(/^Error:\s*/, "") : "發生錯誤，請稍後再試";
@@ -1235,6 +1366,18 @@ function comboHtml(name, label, opts, val, ph, emptyLabel){
   return `<label>${label}</label>${ddHtml({ name: name + "Sel", items: items, value: cur, placeholder: "請選擇" })}
     <input class="other" name="${name}New" value="${esc(inList ? "" : val)}" placeholder="${esc(ph)}" ${other ? "" : "hidden"}>`;
 }
+// 課程名稱：可直接修改，也可從既有名稱帶入
+function titleField(opts, val){
+  return `<label>課程名稱</label><input type="hidden" name="titleSel" value="__other">
+    <div class="title-f"><input name="titleNew" value="${esc(val || "")}" placeholder="輸入或修改課程名稱" autocomplete="off">
+    ${opts.length ? ddHtml({ name: "titlePick", cls: "sm pick", items: opts.map(v => [v, v]), value: null, placeholder: "帶入既有名稱" }) : ""}</div>`;
+}
+document.addEventListener("ddchange", e => {
+  if (e.detail.name !== "titlePick") return;
+  const f = e.target.closest("form"), inp = f && f.querySelector("[name=titleNew]"); if (!inp) return;
+  inp.value = e.detail.value; inp.dispatchEvent(new Event("input", { bubbles: true })); inp.focus();
+  const v = e.target.querySelector(".dd-v"); if (v) { v.textContent = "帶入既有名稱"; v.classList.add("dd-ph"); }
+});
 const timeOpts = v => TIMES.map(t => `<option ${t === v ? "selected" : ""}>${t}</option>`).join("");
 function courseEditor(c, err, dup, list){
   c = c || { id: "", title: "", when: "", place: "", teacher: "", cap: 6, levels: ["PGY2"], note: "", deadline: "", statusOpen: true, form: "", mode: "" };
@@ -1253,7 +1396,7 @@ function courseEditor(c, err, dup, list){
     ${dup ? '<div class="sub-note">已帶入原課程內容，請選擇新的上課日期後儲存，會建立成一門新課程。</div>' : ""}
     ${!w.d && w.raw && !dup ? `<div class="sub-note">原本的日期時間「${esc(w.raw)}」無法自動辨識，請重新選擇。</div>` : ""}
     <input type="hidden" name="id" value="${esc(c.id)}">
-    ${comboHtml("title", "課程名稱", uniqVals(list, "title"), c.title, "輸入新的課程名稱")}
+    ${titleField(uniqVals(list, "title"), c.title)}
     <label>上課日期</label><input type="date" name="date" value="${date}" required><div class="wd"></div>
     <label>上課時間（上下拖曳、滾動或點選）</label><input type="hidden" name="start" value="${s}"><input type="hidden" name="end" value="${e2}">${wheelHtml()}
     ${comboHtml("place", "地點", uniqVals(list, "place"), c.place, "輸入新的地點")}
@@ -1445,6 +1588,165 @@ document.addEventListener("ddchange", e => {
   const inp = f.querySelector(`[name=${m[1]}New]`); if (!inp) return;
   inp.hidden = e.detail.value !== "__other"; if (!inp.hidden) inp.focus();
 });
+/* ================= 成效分析 ＆ 學員紀錄（管理後台） =================
+   全部用後台已載入的課程與報名資料在瀏覽器端計算，不需另外呼叫後端。
+   「正取」視為上課人次；本系統未記錄出席，所以不計算出席率。 */
+const A = { per: "all", q: "", open: {}, stuSort: "count" };
+const LV_ORDER = ["PGY1", "PGY2", "UGY"];
+
+function anaPeriods(L){
+  const ys = [...new Set(L.map(startOf).filter(Boolean).map(d => d.getFullYear()))].sort((a, b) => b - a);
+  const out = [["all", "全部期間"]];
+  ys.forEach(y => { out.push([String(y), y + " 全年"]); [1, 2, 3, 4].forEach(q => out.push([y + "Q" + q, y + " 第 " + q + " 季"])); });
+  return out;
+}
+function inPer(c, per){
+  if (per === "all") return true;
+  const d = startOf(c); if (!d) return false;
+  const m = /^(\d{4})(?:Q(\d))?$/.exec(per); if (!m) return true;
+  if (d.getFullYear() !== +m[1]) return false;
+  return !m[2] || Math.floor(d.getMonth() / 3) + 1 === +m[2];
+}
+const pctTxt = (a, b) => b ? Math.round(a / b * 100) + "%" : "—";
+const sysCourse = c => !(c.mode === "問卷" && c.form);   // 問卷報名的課程，名單不在本系統
+
+function anaData(L, per){
+  const cs = L.filter(c => inPer(c, per));
+  const sys = cs.filter(sysCourse);
+  const regs = [];
+  cs.forEach(c => c.regs.forEach(r => regs.push(Object.assign({ c }, r))));
+  const ok = regs.filter(r => r.status === "正取"), wait = regs.filter(r => r.status === "候補"), cancel = regs.filter(r => r.status === "已取消");
+  const cap = sys.reduce((a, c) => a + (Number(c.cap) || 0), 0);
+  const okSys = ok.filter(r => sysCourse(r.c)).length;
+  const people = new Set(ok.map(r => r.empId || r.name));
+  const full = sys.filter(c => c.regs.filter(r => r.status === "正取").length >= c.cap).length;
+  return { cs, sys, regs, ok, wait, cancel, cap, okSys, people, full };
+}
+
+function anaHtml(L){
+  const per = anaPeriods(L).some(p => p[0] === A.per) ? A.per : "all";
+  const D = anaData(L, per);
+  const k = (lb, v, sub) => `<div class="glass kpi"><small>${lb}</small><b>${v}</b>${sub ? `<em>${sub}</em>` : ""}</div>`;
+  const kpis = `<div class="kpis ana-k">
+    ${k("開課場次", D.cs.length, `額滿 ${D.full} 場`)}
+    ${k("名額使用率", pctTxt(D.okSys, D.cap), `正取 ${D.okSys} / 名額 ${D.cap}`)}
+    ${k("參與學員", D.people.size + " 人", `平均每人 ${D.people.size ? (D.ok.length / D.people.size).toFixed(1) : 0} 堂`)}
+    ${k("候補・取消", `${D.wait.length}・${D.cancel.length}`, `取消率 ${pctTxt(D.cancel.length, D.regs.length)}`)}</div>`;
+
+  // 每月趨勢
+  const months = {};
+  D.cs.forEach(c => { const d = startOf(c); if (!d) return; const key = d.getFullYear() + "/" + String(d.getMonth() + 1).padStart(2, "0");
+    const m = months[key] = months[key] || { n: 0, ok: 0 }; m.n++; m.ok += c.regs.filter(r => r.status === "正取").length; });
+  const mk = Object.keys(months).sort(), maxOk = Math.max(1, ...mk.map(x => months[x].ok)), maxN = Math.max(1, ...mk.map(x => months[x].n));
+  const trend = mk.length ? `<div class="ana-tr">${mk.map(x => `<div class="tr-c" title="${x}：${months[x].n} 場、正取 ${months[x].ok} 人次">
+      <div class="tr-bars"><i class="b1" style="height:${Math.round(months[x].n / maxN * 100)}%"><span>${months[x].n}</span></i><i class="b2" style="height:${Math.round(months[x].ok / maxOk * 100)}%"><span>${months[x].ok}</span></i></div>
+      <small>${x.slice(2)}</small></div>`).join("")}</div><div class="ana-lg"><span><i class="b1"></i>開課場次</span><span><i class="b2"></i>正取人次</span></div>` : '<div class="meta">這段期間沒有課程</div>';
+
+  // 級別分布
+  const lv = {}; D.ok.forEach(r => { const l = r.level || "未填"; lv[l] = (lv[l] || 0) + 1; });
+  const lvKeys = Object.keys(lv).sort((a, b) => (LV_ORDER.indexOf(a) + 1 || 9) - (LV_ORDER.indexOf(b) + 1 || 9)), lvMax = Math.max(1, ...Object.values(lv));
+  const lvHtml = lvKeys.length ? lvKeys.map(l => `<div class="hb"><span>${esc(l)}</span><div><i style="width:${Math.round(lv[l] / lvMax * 100)}%"></i></div><b>${lv[l]}</b><small>${pctTxt(lv[l], D.ok.length)}</small></div>`).join("") : '<div class="meta">尚無正取資料</div>';
+
+  // 課程表現（同名課程合併）
+  const byT = {};
+  D.cs.forEach(c => { const t = byT[c.title] = byT[c.title] || { title: c.title, n: 0, cap: 0, ok: 0, wait: 0, cancel: 0, ext: 0 };
+    t.n++; if (!sysCourse(c)) { t.ext++; return; } t.cap += Number(c.cap) || 0;
+    c.regs.forEach(r => { if (r.status === "正取") t.ok++; else if (r.status === "候補") t.wait++; else if (r.status === "已取消") t.cancel++; }); });
+  const rows = Object.values(byT).sort((a, b) => (b.cap ? b.ok / b.cap : -1) - (a.cap ? a.ok / a.cap : -1) || b.n - a.n);
+  const tbl = rows.length ? `<div class="tbl-wrap"><table class="ana-t"><thead><tr><th>課程</th><th>場次</th><th>名額</th><th>正取</th><th>使用率</th><th>候補</th><th>取消</th></tr></thead><tbody>
+    ${rows.map(t => `<tr><td>${esc(t.title)}${t.ext ? `<small class="ext">${t.ext} 場用問卷報名</small>` : ""}</td><td>${t.n}</td><td>${t.cap || "—"}</td><td>${t.ok}</td>
+      <td><div class="ub"><i style="width:${t.cap ? Math.min(100, Math.round(t.ok / t.cap * 100)) : 0}%"></i></div>${pctTxt(t.ok, t.cap)}</td><td>${t.wait}</td><td>${t.cancel}</td></tr>`).join("")}</tbody></table></div>` : '<div class="meta">這段期間沒有課程</div>';
+
+  // 導師授課
+  const byTe = {};
+  D.cs.forEach(c => { const te = c.teacher || "導師待公布", x = byTe[te] = byTe[te] || { n: 0, ok: 0 }; x.n++; x.ok += c.regs.filter(r => r.status === "正取").length; });
+  const teRows = Object.entries(byTe).sort((a, b) => b[1].n - a[1].n || b[1].ok - a[1].ok);
+  const teHtml = teRows.length ? `<table class="ana-t sm"><thead><tr><th>導師</th><th>授課場次</th><th>正取人次</th></tr></thead><tbody>${teRows.map(([t, x]) => `<tr><td>${esc(t)}</td><td>${x.n}</td><td>${x.ok}</td></tr>`).join("")}</tbody></table>` : '<div class="meta">—</div>';
+
+  const perLb = (anaPeriods(L).find(p => p[0] === per) || [, "全部期間"])[1];
+  return `<div class="ana" id="ana-print">
+    <div class="ana-h"><div><div class="p-en">ANALYTICS</div><h2>成效分析<small>${esc(perLb)}</small></h2></div>
+      <div class="ana-acts">${ddHtml({ name: "anaPer", cls: "sm", label: "期間", items: anaPeriods(L), value: per })}
+        <button class="sm ghost" data-act="anaCsv">${ICON.dl || ""}匯出 CSV</button><button class="sm ghost" data-act="anaPrint">列印／存 PDF</button></div></div>
+    ${kpis}
+    <div class="ana-g">
+      <section class="glass ana-card"><h3>每月開課與報名</h3>${trend}</section>
+      <section class="glass ana-card"><h3>級別分布<small>正取人次</small></h3>${lvHtml}</section>
+    </div>
+    <section class="glass ana-card"><h3>各課程表現<small>同名課程合併計算，依名額使用率排序</small></h3>${tbl}</section>
+    <section class="glass ana-card"><h3>導師授課</h3>${teHtml}</section>
+    <div class="ana-foot">資料來源：臨床技能課程報名系統。名額使用率 = 正取人次 ÷ 名額（不含問卷報名的課程）；取消率 = 已取消 ÷ 全部報名筆數。本系統未記錄出席。</div>
+  </div>`;
+}
+
+/* ---------- 學員紀錄 ---------- */
+function stuData(L, per){
+  const m = {};
+  L.filter(c => inPer(c, per)).forEach(c => c.regs.forEach(r => {
+    const key = (r.empId || "").trim().toUpperCase() || "名:" + r.name;
+    const s = m[key] = m[key] || { key, name: r.name, empId: r.empId, code: r.code, level: r.level, list: [] };
+    s.name = r.name || s.name; if (r.level) s.level = r.level; if (r.code) s.code = r.code;
+    s.list.push({ c, r, d: startOf(c) });
+  }));
+  return Object.values(m).map(s => {
+    s.list.sort((a, b) => (b.d ? b.d.getTime() : 0) - (a.d ? a.d.getTime() : 0));
+    s.ok = s.list.filter(x => x.r.status === "正取").length; s.wait = s.list.filter(x => x.r.status === "候補").length; s.cancel = s.list.filter(x => x.r.status === "已取消").length;
+    const last = s.list.find(x => x.r.status === "正取"); s.last = last ? last.d : null;
+    return s;
+  });
+}
+function stuHtml(L){
+  const per = anaPeriods(L).some(p => p[0] === A.per) ? A.per : "all";
+  let list = stuData(L, per);
+  const q = A.q.trim().toLowerCase();
+  if (q) list = list.filter(s => [s.name, s.empId, s.code, s.level].join(" ").toLowerCase().indexOf(q) >= 0 || s.list.some(x => String(x.c.title).toLowerCase().indexOf(q) >= 0));
+  list.sort(A.stuSort === "name" ? (a, b) => String(a.name).localeCompare(String(b.name), "zh-Hant") : (a, b) => b.ok - a.ok || (b.last || 0) - (a.last || 0));
+  const now = Date.now();
+  const md = d => d ? `${d.getMonth() + 1}/${d.getDate()}` : "—";
+  const row = s => {
+    const open = !!A.open[s.key];
+    const lvls = [...new Set(s.list.map(x => x.r.level).filter(Boolean))].join("、");
+    return `<div class="stu ${open ? "open" : ""}">
+      <button class="stu-h" data-act="stuOpen" data-k="${esc(s.key)}" aria-expanded="${open}">
+        <span class="stu-av">${esc(String(s.name || "?").charAt(0))}</span>
+        <span class="stu-n"><b>${esc(s.name || "（未填姓名）")}</b><small>${esc(s.empId || "—")}${s.code ? "・" + esc(s.code) : ""}${lvls ? "・" + esc(lvls) : ""}</small></span>
+        <span class="qb qb-left">正取 <b>${s.ok}</b> 堂</span>${s.wait ? `<span class="qb qb-wait">候補 <b>${s.wait}</b></span>` : ""}${s.cancel ? `<span class="qb qb-reg">取消 <b>${s.cancel}</b></span>` : ""}
+        <span class="stu-last">最近 ${md(s.last)}</span><span class="stu-ar">${open ? "▴" : "▾"}</span></button>
+      ${open ? `<table class="ana-t sm stu-t"><thead><tr><th>上課日期</th><th>課程</th><th>導師</th><th>狀態</th><th>報名時間</th><th>取消時間</th></tr></thead><tbody>
+        ${s.list.map(x => { const st = x.r.status, past = x.d && x.d.getTime() < now;
+          return `<tr class="${st === "已取消" ? "x" : ""}"><td>${x.d ? ymd(x.d).replace(/-/g, "/") : esc(x.c.when)}</td><td>${esc(x.c.title)}</td><td>${esc(x.c.teacher || "—")}</td>
+          <td><span class="st-b ${st === "正取" ? "ok" : st === "候補" ? "w" : "x"}">${esc(st)}${st === "正取" ? (past ? "・已結束" : "・即將上課") : ""}</span></td><td>${esc(x.r.timeFull || x.r.time || "")}</td><td>${esc(x.r.cancelFull || "")}</td></tr>`; }).join("")}
+      </tbody></table>` : ""}</div>`;
+  };
+  const shown = list.slice(0, A.more ? 9999 : 60);
+  return `<div class="ana">
+    <div class="ana-h"><div><div class="p-en">TRAINEE RECORDS</div><h2>學員紀錄<small>共 ${list.length} 位</small></h2></div>
+      <div class="ana-acts">${ddHtml({ name: "anaPer", cls: "sm", label: "期間", items: anaPeriods(L), value: per })}
+        ${ddHtml({ name: "stuSort", cls: "sm", label: "排序", items: [["count", "上課堂數"], ["name", "姓名"]], value: A.stuSort })}
+        <button class="sm ghost" data-act="stuCsv">匯出 CSV</button></div></div>
+    <div class="stu-q"><input id="stuQ" type="search" value="${esc(A.q)}" placeholder="搜尋姓名、人事號、簡碼，或課程名稱" autocomplete="off"></div>
+    <div class="glass stu-list">${shown.length ? shown.map(row).join("") : '<div class="meta" style="padding:18px">找不到符合的學員</div>'}</div>
+    ${list.length > shown.length ? `<button class="ghost blk" data-act="stuMore">顯示全部 ${list.length} 位</button>` : ""}
+  </div>`;
+}
+
+/* ---------- 匯出 ---------- */
+function saveCsv(name, rows){
+  const csv = "﻿" + rows.map(r => r.map(v => `"${String(v == null ? "" : v).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+}
+function anaCsv(L){
+  const D = anaData(L, A.per), rows = [["課程名稱", "上課日期", "時間", "導師", "地點", "報名方式", "名額", "正取", "候補", "取消", "名額使用率"]];
+  D.cs.forEach(c => { const w = whenParts(c), n = s => c.regs.filter(r => r.status === s).length;
+    rows.push([c.title, w.d ? ymd(w.d) : c.when, w.time || "", c.teacher || "", c.place || "", sysCourse(c) ? "本系統" : "問卷", c.cap, n("正取"), n("候補"), n("已取消"), sysCourse(c) ? pctTxt(n("正取"), c.cap) : ""]); });
+  saveCsv(`成效分析_${A.per}.csv`, rows);
+}
+function stuCsv(L){
+  const rows = [["姓名", "人事號", "簡碼", "級別", "上課日期", "課程名稱", "導師", "狀態", "報名時間", "取消時間"]];
+  stuData(L, A.per).forEach(s => s.list.forEach(x => rows.push([s.name, s.empId, s.code || "", x.r.level, x.d ? ymd(x.d) : x.c.when, x.c.title, x.c.teacher || "", x.r.status, x.r.timeFull || x.r.time || "", x.r.cancelFull || ""])));
+  saveCsv(`學員紀錄_${A.per}.csv`, rows);
+}
 /* ================= 節日裝飾（報名頁） ================= */
 function seeded(seed){ let s = seed; return () => (s = (s * 9301 + 49297) % 233280) / 233280; }
 function particles(n, seed, colors, sizes){
@@ -1575,7 +1877,7 @@ const store = {
   set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
 };
 const PER = 6;
-const S = { cv: (store.get("cv") === "cal" ? "cal" : "list"), calM: null, calD: null, calDir: "", q: "", sort: (["date", "seats"].indexOf(store.get("sort")) >= 0 ? store.get("sort") : "default"), photos: [], photosAdmin: null, lvf: (["PGY2", "PGY1", "UGY"].indexOf(store.get("lvf")) >= 0 ? store.get("lvf") : "all"), openRo: {}, view: "home", courses: null, news: [], theme: "none", ver: 0, pw: "", admin: null, admFilter: "all",
+const S = { cv: (store.get("cv") === "cal" ? "cal" : "list"), calM: null, calD: null, calDir: "", q: "", sort: (["date", "seats"].indexOf(store.get("sort")) >= 0 ? store.get("sort") : "default"), photos: [], photosAdmin: null, lvf: (["PGY2", "PGY1", "UGY"].indexOf(store.get("lvf")) >= 0 ? store.get("lvf") : "all"), openRo: {}, view: "home", courses: null, news: [], theme: "none", ver: 0, pw: "", admin: null, admFilter: "all", admTab: "courses",
   mineEmp: store.get("emp"), mineList: null, mineMsg: "", page: 1, filter: "all", newsAll: false };
 
 function themeNow(){ const p = THEME_PARAM || S.theme || "none"; const t = p === "auto" ? autoTheme(new Date()) : p; return THEME_LABEL[t] ? t : "none"; }
@@ -1690,13 +1992,13 @@ function cardHtml(c, idx){
   return `<article id="course-${esc(c.id)}" class="glass course ${c.open ? "is-open" : "is-closed"}" style="animation-delay:${(idx || 0) * 60 + 60}ms">
     <div class="r-date">${dateBlock(w.d)}</div>
     <div class="r-main">
-      <div class="r-t"><h3>${esc(c.title)}</h3>${st}</div>
-      <div class="c-tags">${tags}</div>
+      <div class="r-t"><h3>${esc(c.title)}</h3></div>
+      <div class="c-tags">${st}${tags}</div>
       <div class="r-info"><span>${ICON.clock}${esc(w.d ? w.time : w.raw)}</span><span>${ICON.pin}${esc(c.place)}</span><span>${ICON.user}${c.teacher ? esc(c.teacher) : '<em class="tbd">導師待公布</em>'}</span></div>
       ${c.note ? `<div class="r-note">${ICON.note}${esc(c.note)}</div>` : ""}
     </div>
     <div class="r-prog">${ext ? `<div class="ext-note">此課程使用問卷報名<br><small>名額與名單以問卷為準</small></div>` : `
-      <div class="c-prog-t"><span>${avatarsHtml(c)}<span class="qb qb-reg">已報名 <b>${Math.min(c.count, c.cap)}</b><small>/ ${c.cap}</small></span></span>${wait ? `<span class="qb qb-wait">候補 <b>${wait}</b></span>` : left ? `<span class="qb qb-left">剩餘 <b>${left}</b> 位</span>` : `<span class="qb qb-full">已額滿</span>`}</div>
+      <div class="c-prog-t"><span class="qb qb-reg">已報名 <b>${Math.min(c.count, c.cap)}</b><small>/ ${c.cap}</small></span>${wait ? `<span class="qb qb-wait">候補 <b>${wait}</b></span>` : left ? `<span class="qb qb-left">剩餘 <b>${left}</b> 位</span>` : `<span class="qb qb-full">已額滿</span>`}${avatarsHtml(c)}</div>
       <div class="bar"><i style="width:${pct}%"></i></div>
       ${hasRo ? `<button class="plain ro-tg" data-act="toggleRo" data-id="${esc(c.id)}" aria-expanded="${open}">${open ? "收合名單 ▴" : "查看報名名單 ▾"}</button>` : ""}`}
     </div>
@@ -1770,9 +2072,9 @@ function monthCalHtml(list){
   for (let d = 1; d <= days; d++) {
     const cs = by[d] || [], dt = new Date(Y, M, d), wd = dt.getDay();
     const cls = ["cd", cs.length ? "has" : "", d === sel ? "sel" : "", +dt === +today ? "today" : "", dt < today ? "past" : "", wd === 0 || wd === 6 ? "we" : ""].join(" ");
-    const ev = cs.slice(0, 3).map(c => `<span class="ce ${c.open ? "" : "x"}" title="${esc(c.title + "　" + c.when)}"><i>${esc((whenParts(c).time || "").slice(0, 5))}</i>${esc(String(c.title).replace(/[【】]/g, ""))}</span>`).join("");
+    const ev = cs.slice(0, 3).map(c => `<span class="ce" title="${esc(c.title + "　" + c.when)}"><i>${esc((whenParts(c).time || "").slice(0, 5))}</i>${esc(String(c.title).replace(/[【】]/g, ""))}</span>`).join("");
     cells += `<div class="${cls}" data-act="calDay" data-d="${d}" role="button" tabindex="0" aria-label="${M + 1} 月 ${d} 日，${cs.length} 堂課" style="--i:${(lead + d - 1) % 7 + Math.floor((lead + d - 1) / 7)}">
-      <span class="cd-n">${d}</span>${cs.length ? `<div class="cd-evs">${ev}${cs.length > 3 ? `<span class="ce-more">還有 ${cs.length - 3} 堂</span>` : ""}</div><div class="cd-dots">${cs.slice(0, 4).map(c => `<i class="${c.open ? "" : "x"}"></i>`).join("")}</div>` : ""}</div>`;
+      <span class="cd-n">${d}</span>${cs.length ? `<div class="cd-evs">${ev}${cs.length > 3 ? `<span class="ce-more">還有 ${cs.length - 3} 堂</span>` : ""}</div><div class="cd-dots">${cs.slice(0, 4).map(() => "<i></i>").join("")}</div>` : ""}</div>`;
   }
   const tail = (7 - (lead + days) % 7) % 7; for (let i = 0; i < tail; i++) cells += `<div class="cd out"></div>`;
   const dayList = by[sel] || [], sd = new Date(Y, M, sel);
@@ -1784,7 +2086,7 @@ function monthCalHtml(list){
       <span class="cal-n">本月 <b>${total}</b> 堂課</span><button class="plain sm" data-act="calToday">回到本月</button></div>
     <div class="cal-w">${[...WD].map((w, i) => `<span class="${i === 0 || i === 6 ? "we" : ""}">${w}</span>`).join("")}</div>
     <div class="cal-g ${dir ? "in-" + dir : ""}">${cells}</div>
-    <div class="cal-lg"><span><i></i>報名中</span><span><i class="x"></i>已截止</span></div></div>
+    </div>
     <div id="cal-day" class="cal-day"><div class="cal-day-h"><b>${M + 1}/${sel}</b>（週${WD[sd.getDay()]}）<span>${dayList.length ? dayList.length + " 堂課" : "這天沒有課程"}</span></div>
       ${dayList.length ? `<div class="rows">${dayList.map((c, i) => cardHtml(c, i)).join("")}</div>` : ""}</div>
     ${nodate.length ? `<div class="lv-hint">${ICON.note}另有 ${nodate.length} 門課程日期未定，請切換到「列表」查看</div>` : ""}`;
@@ -1876,7 +2178,23 @@ function countUp(){
     requestAnimationFrame(step);
   });
 }
-function footHtml(){ return `<div class="foot">奇美醫院 教學部 編製<br>${esc(CONTACT)}<br><a data-act="goAdmin">管理者登入</a></div>`; }
+function footHtml(){
+  const ic = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+  const PHONE = ic('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/>');
+  const MAIL = ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>');
+  return `<footer class="site-foot">
+    <div class="sf-main">
+      <div class="sf-brand"><img src="${LOGO_SRC}" alt="奇美醫院 教學部"><div><div class="sf-org">${esc(ORG.name)}</div><div class="sf-dept">${esc(ORG.dept)}　臨床技能課程</div><div class="sf-en">${esc(ORG.en)}</div></div></div>
+      <div class="sf-col"><h4>聯絡我們</h4>
+        <a class="sf-it" href="${ORG.telHref}">${PHONE}<span><small>教學部聯絡人</small>${esc(ORG.tel)} 轉 ${esc(ORG.ext)}</span></a>
+        ${ORG.email ? `<a class="sf-it" href="mailto:${esc(ORG.email)}">${MAIL}<span><small>電子郵件</small>${esc(ORG.email)}</span></a>` : ""}
+        <a class="sf-it" href="${ORG.map}" target="_blank" rel="noopener">${ICON.pin}<span><small>地址</small>${esc(ORG.addr)}</span></a></div>
+      <div class="sf-col"><h4>快速連結</h4>
+        <a class="sf-ln" data-act="tab" data-v="home">課程報名</a><a class="sf-ln" data-act="tab" data-v="mine">我的報名／取消</a><a class="sf-ln" data-act="goAdmin">管理者登入</a></div>
+    </div>
+    <div class="sf-bar"><span>© ${YEAR} ${esc(ORG.name)} ${esc(ORG.dept)}</span><span>本系統僅供院內教學課程報名使用</span></div>
+  </footer>`;
+}
 // 只重畫課程區塊（篩選、排序、換頁、月曆），其他區塊不動
 function renderCourses(){
   const s = $("#courses");
@@ -1885,7 +2203,7 @@ function renderCourses(){
 }
 function render(){
   const top = $("#top"), body = $("#body");
-  if (S.view === "admin") { top.innerHTML = ""; topKey = ""; body.innerHTML = S.pw ? adminHtml() : loginHtml(); return; }
+  if (S.view === "admin") { top.innerHTML = ""; topKey = ""; body.innerHTML = S.pw ? adminHtml() : loginHtml(); if (S.pw) snInit(body); return; }
   const key = S.ver + "|" + themeNow() + "|" + heroStyleNow();   // 切換分頁不重建主視覺
   if (key === topKey) { const n = top.querySelector(".slidenav"); if (n) { n.querySelectorAll("[data-sn]").forEach(b => b.classList.toggle("on", b.dataset.v === S.view)); snMove(n, n.querySelector("[data-sn].on")); } }
   if (key !== topKey) { top.innerHTML = heroHtml(); topKey = key; countUp(); startSlides(); snInit(top); navMeasure(); navShrink(true); }
@@ -1950,6 +2268,10 @@ function adminHtml(){
     <button class="sm jelly" data-act="newCourse">＋ 新增課程</button><button class="sm ghost" data-act="goHome">${ICON.home}報名頁</button><button class="sm ghost" data-act="adminOut">${ICON.out}登出</button></div></div>`
     + (S.oldApi ? '<div class="old-api">注意：目前連線的 Apps Script 後端還是舊版本，課程導師、最新消息、節日裝飾不會儲存。請到 Apps Script 按「部署 → 管理部署 → 鉛筆圖示 → 版本選『新版本』→ 部署」。</div>' : "");
   if (!L) return h + '<div class="sk"></div><div class="sk"></div>';
+  const tabs = [["courses", "課程管理"], ["ana", "成效分析"], ["stu", "學員紀錄"]];
+  h += `<div class="adm-tabs slidenav"><span class="sn-pill"></span>${tabs.map(([v, l]) => `<button data-sn class="${S.admTab === v ? "on" : ""}" data-act="admTab" data-v="${v}">${l}</button>`).join("")}</div>`;
+  if (S.admTab === "ana") return h + anaHtml(L);
+  if (S.admTab === "stu") return h + stuHtml(L);
   const list = L.filter(c => S.admFilter === "all" || (S.admFilter === "open" ? c.open : !c.open)).sort((a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0));
   return h + kpiHtml(L) + `<div class="adm-layout"><main>${adminFilterHtml(L, S.admFilter)}${list.length ? list.map(adminCourseCard).join("") : '<div class="card meta">還沒有課程，按上方「新增課程」開始。</div>'}</main>
     <aside>${distAdminHtml(L)}${rosterAdminHtml(S.rosterMode)}${heroAdminHtml(S.heroStyle, S.photosAdmin)}${themeAdminHtml(S.theme)}${newsAdminHtml()}</aside></div>`;
@@ -1973,6 +2295,7 @@ const THEME_API = { set: v => run("adminSetTheme", S.pw, v).then(() => { S.theme
 /* ---------- 事件 ---------- */
 document.addEventListener("input", e => {
   if (e.target.id === "qe") S.mineEmp = e.target.value;
+  if (e.target.id === "stuQ") { A.q = e.target.value; const pos = e.target.selectionStart; render(); const x = $("#stuQ"); if (x) { x.focus(); try { x.setSelectionRange(pos, pos); } catch (er) {} } }
   if (e.target.id === "xq") { S.q = e.target.value; S.page = 1; if (S.view !== "home") { S.view = "home"; render(); } else renderCourses(); }
 });
 document.addEventListener("focusout", e => {
@@ -1984,6 +2307,8 @@ document.addEventListener("ddchange", e => {
   if (name === "sort") { S.sort = value; store.set("sort", value); }
   else if (name === "filter") S.filter = value;
   else if (name === "lvf") { S.lvf = value; store.set("lvf", value); }
+  else if (name === "anaPer") { A.per = value; A.open = {}; return render(); }
+  else if (name === "stuSort") { A.stuSort = value; return render(); }
   else return;
   S.page = 1; renderCourses();
 });
@@ -2007,6 +2332,12 @@ document.addEventListener("click", async e => {
   if (a === "tab") { e.preventDefault(); if (S.view === t.dataset.v) return; S.view = t.dataset.v; render(); window.scrollTo({ top: 0, behavior: "instant" in window ? "instant" : "auto" }); return; }
   if (a === "goAdmin") { S.view = "admin"; render(); window.scrollTo(0, 0); if (S.pw) loadAdmin(); return; }
   if (a === "goHome") { S.view = "home"; render(); load(); return; }
+  if (a === "admTab") { S.admTab = t.dataset.v; render(); window.scrollTo(0, 0); return; }
+  if (a === "anaCsv") return anaCsv(S.admin);
+  if (a === "stuCsv") return stuCsv(S.admin);
+  if (a === "anaPrint") { document.documentElement.classList.add("printing"); window.print(); setTimeout(() => document.documentElement.classList.remove("printing"), 500); return; }
+  if (a === "stuOpen") { A.open[t.dataset.k] = !A.open[t.dataset.k]; render(); return; }
+  if (a === "stuMore") { A.more = true; render(); return; }
   if (a === "reg") { const c = S.courses.find(x => x.id === id); if (c) regForm(c); return; }
   if (a === "newsMore") { S.newsAll = !S.newsAll; render(); return; }
   if (a === "toggleRo") { S.openRo[id] = !S.openRo[id]; renderCourses(); return; }
