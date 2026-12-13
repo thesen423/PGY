@@ -951,6 +951,18 @@ form[data-form=reg] label{margin-top:12px}
 .stu-d .stu-t{margin:0;width:100%}
 @media (max-width:700px){.stu-d{padding:4px 14px 12px}.stu-d .stu-t{margin:0}
   .stu-t td:nth-child(3){grid-column:1/-1}.stu-t td:nth-child(2){grid-column:1/-1}}
+.pager{margin-bottom:8px}
+@media (min-width:861px){.sf-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.7fr)}}
+.sf-it span{white-space:nowrap}
+/* 回到頂端 */
+.to-top{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(24px,env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;min-height:0;padding:0;border-radius:50%;
+  background:var(--ac);color:#fff;border:0;box-shadow:0 10px 24px -10px rgba(var(--g),.9);display:grid !important;place-items:center;
+  opacity:0;transform:translateY(16px) scale(.9);pointer-events:none;transition:opacity .25s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+.to-top svg{width:22px;height:22px}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+@media (hover:hover){.to-top.show:hover{transform:translateY(-3px)}}
+@media (max-width:560px){.to-top{width:44px;height:44px;right:16px;bottom:20px}}
+@media print{.to-top{display:none !important}}
 </style>
 </head>
 <body>
@@ -2057,7 +2069,7 @@ function coursesHtml(){
     let b = `<button class="ghost" data-act="page" data-p="${S.page - 1}" ${S.page === 1 ? "disabled" : ""} aria-label="上一頁">‹</button>`;
     for (let p = 1; p <= pages; p++) b += `<button class="${p === S.page ? "" : "ghost"}" data-act="page" data-p="${p}">${p}</button>`;
     b += `<button class="ghost" data-act="page" data-p="${S.page + 1}" ${S.page === pages ? "disabled" : ""} aria-label="下一頁">›</button>`;
-    h += `<div class="pager">${b}<div class="info">第 ${S.page} / ${pages} 頁・共 ${list.length} 門課程</div></div>`;
+    h += `<div class="pager">${b}</div>`;
   }
   return h + "</section>";
 }
@@ -2200,8 +2212,7 @@ function footHtml(){
       <div class="sf-brand"><img src="${LOGO_SRC}" alt="奇美醫院 教學部"><div><div class="sf-org">${esc(ORG.name)}</div><div class="sf-dept">${esc(ORG.dept)}　臨床技能課程</div><div class="sf-en">${esc(ORG.en)}</div></div></div>
       <div class="sf-col"><h4>聯絡我們</h4>
         <a class="sf-it" href="${ORG.telHref}">${PHONE}<span><small>教學部聯絡人</small>${esc(ORG.tel)} 轉 ${esc(ORG.ext)}</span></a>
-        ${ORG.email ? `<a class="sf-it" href="mailto:${esc(ORG.email)}">${MAIL}<span><small>電子郵件</small>${esc(ORG.email)}</span></a>` : ""}
-        <a class="sf-it" href="${ORG.map}" target="_blank" rel="noopener">${ICON.pin}<span><small>地址</small>${esc(ORG.addr)}</span></a></div>
+        ${ORG.email ? `<a class="sf-it" href="mailto:${esc(ORG.email)}">${MAIL}<span><small>電子郵件</small>${esc(ORG.email)}</span></a>` : ""}</div>
       <div class="sf-col"><h4>快速連結</h4>
         <a class="sf-ln" data-act="tab" data-v="home">課程報名</a><a class="sf-ln" data-act="tab" data-v="mine">我的報名／取消</a><a class="sf-ln" data-act="goAdmin">管理者登入</a></div>
     </div>
@@ -2457,6 +2468,18 @@ document.addEventListener("submit", async e => {
     catch (x) { lock(false); err.textContent = em(x); }
   }
 });
+
+// 回到頂端小按鈕：往下捲超過一個畫面高度才出現
+(() => {
+  const b = document.createElement("button");
+  b.className = "to-top jelly"; b.type = "button"; b.setAttribute("aria-label", "回到頂端"); b.title = "回到頂端";
+  b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  b.addEventListener("click", () => window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
+  document.body.appendChild(b);
+  let on = false;
+  const chk = () => { const v = window.scrollY > Math.min(600, innerHeight * .8) && !document.querySelector("#sheet.on, .sheet-bg.on"); if (v !== on) { on = v; b.classList.toggle("show", v); } };
+  window.addEventListener("scroll", chk, { passive: true }); chk();
+})();
 
 // 先用上次的資料立刻顯示，再到背景向試算表更新
 try { const c = JSON.parse(localStorage.getItem(HOME_CACHE) || "null"); if (c && c.courses) { applyHome(c); S.ver++; S.cached = true; } } catch (e) {}
