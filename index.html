@@ -944,6 +944,13 @@ form[data-form=reg] label{margin-top:12px}
   .stu-t td:nth-child(6):empty{display:none}
 }
 @media (max-width:700px){.stu-t td:nth-child(4){grid-row:1}}
+.stu-d{padding:4px 18px 14px}
+.stu-items{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.si{display:inline-flex;align-items:center;gap:6px;height:var(--h-tag);padding:0 10px;border-radius:7px;border:1.5px solid rgba(var(--g),.35);background:rgba(var(--g),.08);font-size:var(--fs-xs)}
+.si b{font-family:var(--en);font-size:var(--fs-sm);color:var(--ac)}.si small{color:var(--sub)}
+.stu-d .stu-t{margin:0;width:100%}
+@media (max-width:700px){.stu-d{padding:4px 14px 12px}.stu-d .stu-t{margin:0}
+  .stu-t td:nth-child(3){grid-column:1/-1}.stu-t td:nth-child(2){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -1679,19 +1686,22 @@ function anaHtml(L){
   </div>`;
 }
 
-/* ---------- 學員紀錄 ---------- */
+/* ---------- 學員紀錄：只列實際參與（正取且課程已結束）的課程 ---------- */
 function stuData(L, per){
-  const m = {};
+  const m = {}, now = Date.now();
   L.filter(c => inPer(c, per)).forEach(c => c.regs.forEach(r => {
+    if (r.status !== "正取") return;
+    const d = startOf(c); if (!d || d.getTime() > now) return;
     const key = (r.empId || "").trim().toUpperCase() || "名:" + r.name;
     const s = m[key] = m[key] || { key, name: r.name, empId: r.empId, code: r.code, level: r.level, list: [] };
     s.name = r.name || s.name; if (r.level) s.level = r.level; if (r.code) s.code = r.code;
-    s.list.push({ c, r, d: startOf(c) });
+    s.list.push({ c, r, d });
   }));
   return Object.values(m).map(s => {
-    s.list.sort((a, b) => (b.d ? b.d.getTime() : 0) - (a.d ? a.d.getTime() : 0));
-    s.ok = s.list.filter(x => x.r.status === "正取").length; s.wait = s.list.filter(x => x.r.status === "候補").length; s.cancel = s.list.filter(x => x.r.status === "已取消").length;
-    const last = s.list.find(x => x.r.status === "正取"); s.last = last ? last.d : null;
+    s.list.sort((a, b) => b.d - a.d);
+    s.n = s.list.length; s.last = s.list[0].d;
+    const t = {}; s.list.forEach(x => { t[x.c.title] = (t[x.c.title] || 0) + 1; });
+    s.items = Object.entries(t).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "zh-Hant"));
     return s;
   });
 }
@@ -1699,34 +1709,34 @@ function stuHtml(L){
   const per = anaPeriods(L).some(p => p[0] === A.per) ? A.per : "all";
   let list = stuData(L, per);
   const q = A.q.trim().toLowerCase();
-  if (q) list = list.filter(s => [s.name, s.empId, s.code, s.level].join(" ").toLowerCase().indexOf(q) >= 0 || s.list.some(x => String(x.c.title).toLowerCase().indexOf(q) >= 0));
-  list.sort(A.stuSort === "name" ? (a, b) => String(a.name).localeCompare(String(b.name), "zh-Hant") : (a, b) => b.ok - a.ok || (b.last || 0) - (a.last || 0));
-  const now = Date.now();
-  const md = d => d ? `${d.getMonth() + 1}/${d.getDate()}` : "—";
+  if (q) list = list.filter(s => [s.name, s.empId, s.code, s.level].join(" ").toLowerCase().indexOf(q) >= 0 || s.items.some(([t]) => String(t).toLowerCase().indexOf(q) >= 0));
+  list.sort(A.stuSort === "name" ? (a, b) => String(a.name).localeCompare(String(b.name), "zh-Hant") : (a, b) => b.n - a.n || b.last - a.last);
+  const md = d => `${d.getMonth() + 1}/${d.getDate()}`;
+  const total = list.reduce((a, s) => a + s.n, 0);
   const row = s => {
     const open = !!A.open[s.key];
-    const lvls = [...new Set(s.list.map(x => x.r.level).filter(Boolean))].join("、");
     return `<div class="stu ${open ? "open" : ""}">
       <button class="stu-h" data-act="stuOpen" data-k="${esc(s.key)}" aria-expanded="${open}">
         <span class="stu-av">${esc(String(s.name || "?").charAt(0))}</span>
-        <span class="stu-n"><b>${esc(s.name || "（未填姓名）")}</b><small>${esc(s.empId || "—")}${s.code ? "・" + esc(s.code) : ""}${lvls ? "・" + esc(lvls) : ""}</small></span>
-        <span class="qb qb-left">正取 <b>${s.ok}</b> 堂</span>${s.wait ? `<span class="qb qb-wait">候補 <b>${s.wait}</b></span>` : ""}${s.cancel ? `<span class="qb qb-reg">取消 <b>${s.cancel}</b></span>` : ""}
+        <span class="stu-n"><b>${esc(s.name || "（未填姓名）")}</b><small>${esc(s.empId || "—")}${s.level ? "・" + esc(s.level) : ""}</small></span>
+        <span class="qb qb-left">參與 <b>${s.n}</b> 堂</span><span class="qb qb-reg">項目 <b>${s.items.length}</b> 項</span>
         <span class="stu-last">最近 ${md(s.last)}</span><span class="stu-ar">${open ? "▴" : "▾"}</span></button>
-      ${open ? `<table class="ana-t sm stu-t"><thead><tr><th>上課日期</th><th>課程</th><th>導師</th><th>狀態</th><th>報名時間</th><th>取消時間</th></tr></thead><tbody>
-        ${s.list.map(x => { const st = x.r.status, past = x.d && x.d.getTime() < now;
-          return `<tr class="${st === "已取消" ? "x" : ""}"><td>${x.d ? ymd(x.d).replace(/-/g, "/") : esc(x.c.when)}</td><td>${esc(x.c.title)}</td><td>${esc(x.c.teacher || "—")}</td>
-          <td><span class="st-b ${st === "正取" ? "ok" : st === "候補" ? "w" : "x"}">${esc(st)}${st === "正取" ? (past ? "・已結束" : "・即將上課") : ""}</span></td><td>${esc(x.r.timeFull || x.r.time || "")}</td><td>${esc(x.r.cancelFull || "")}</td></tr>`; }).join("")}
-      </tbody></table>` : ""}</div>`;
+      ${open ? `<div class="stu-d">
+        <div class="stu-items">${s.items.map(([t, n]) => `<span class="si"><span>${esc(t)}</span><b>${n}</b><small>次</small></span>`).join("")}</div>
+        <table class="ana-t sm stu-t"><thead><tr><th>上課日期</th><th>課程</th><th>導師</th></tr></thead><tbody>
+        ${s.list.map(x => `<tr><td>${ymd(x.d).replace(/-/g, "/")}</td><td>${esc(x.c.title)}</td><td>${esc(x.c.teacher || "—")}</td></tr>`).join("")}
+        </tbody></table></div>` : ""}</div>`;
   };
   const shown = list.slice(0, A.more ? 9999 : 60);
   return `<div class="ana">
-    <div class="ana-h"><div><div class="p-en">TRAINEE RECORDS</div><h2>學員紀錄<small>共 ${list.length} 位</small></h2></div>
+    <div class="ana-h"><div><div class="p-en">TRAINEE RECORDS</div><h2>學員紀錄<small>${list.length} 位・共 ${total} 堂次</small></h2></div>
       <div class="ana-acts">${ddHtml({ name: "anaPer", cls: "sm", label: "期間", items: anaPeriods(L), value: per })}
-        ${ddHtml({ name: "stuSort", cls: "sm", label: "排序", items: [["count", "上課堂數"], ["name", "姓名"]], value: A.stuSort })}
+        ${ddHtml({ name: "stuSort", cls: "sm", label: "排序", items: [["count", "參與堂數"], ["name", "姓名"]], value: A.stuSort })}
         <button class="sm ghost" data-act="stuCsv">匯出 CSV</button></div></div>
-    <div class="stu-q"><input id="stuQ" type="search" value="${esc(A.q)}" placeholder="搜尋姓名、人事號、簡碼，或課程名稱" autocomplete="off"></div>
+    <div class="stu-q"><input id="stuQ" type="search" value="${esc(A.q)}" placeholder="搜尋姓名、人事號，或課程名稱" autocomplete="off"></div>
     <div class="glass stu-list">${shown.length ? shown.map(row).join("") : '<div class="meta" style="padding:18px">找不到符合的學員</div>'}</div>
     ${list.length > shown.length ? `<button class="ghost blk" data-act="stuMore">顯示全部 ${list.length} 位</button>` : ""}
+    <div class="ana-foot">只列出正取、且上課日期已過的課程。</div>
   </div>`;
 }
 
@@ -1743,8 +1753,11 @@ function anaCsv(L){
   saveCsv(`成效分析_${A.per}.csv`, rows);
 }
 function stuCsv(L){
-  const rows = [["姓名", "人事號", "簡碼", "級別", "上課日期", "課程名稱", "導師", "狀態", "報名時間", "取消時間"]];
-  stuData(L, A.per).forEach(s => s.list.forEach(x => rows.push([s.name, s.empId, s.code || "", x.r.level, x.d ? ymd(x.d) : x.c.when, x.c.title, x.c.teacher || "", x.r.status, x.r.timeFull || x.r.time || "", x.r.cancelFull || ""])));
+  const D = stuData(L, A.per);
+  const rows = [["姓名", "人事號", "級別", "上課日期", "課程名稱", "導師"]];
+  D.forEach(s => s.list.forEach(x => rows.push([s.name, s.empId, x.r.level || s.level, ymd(x.d), x.c.title, x.c.teacher || ""])));
+  rows.push([]); rows.push(["姓名", "人事號", "級別", "參與堂數", "課程項目與次數"]);
+  D.forEach(s => rows.push([s.name, s.empId, s.level, s.n, s.items.map(([t, n]) => t + " ×" + n).join("；")]));
   saveCsv(`學員紀錄_${A.per}.csv`, rows);
 }
 /* ================= 節日裝飾（報名頁） ================= */
