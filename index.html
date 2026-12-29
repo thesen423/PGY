@@ -678,7 +678,7 @@ a.n-item,.u-item{cursor:pointer}
 .w-drum{position:absolute;inset:0;transform-style:preserve-3d}
 .w-it{position:absolute;left:0;right:0;top:50%;height:36px;line-height:36px;text-align:center;font-family:var(--en);font-size:15px;color:#e8efe9;backface-visibility:hidden;font-weight:400}
 .w-it.c{font-weight:700;color:#fff;font-size:17px}
-.adm-fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.adm-fbar .filters{margin:0}.adm-sorted [data-act=moveCourse]{display:none}.wc-dur{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.wc-dur button{min-height:30px !important;height:30px !important;padding:0 11px !important}.wt{min-height:0 !important;height:26px !important;padding:0 12px !important}
+.ann-pv{max-height:62vh;overflow:auto;border-radius:16px;background:rgba(var(--g),.06);padding:12px}.ann-pv img{display:block;width:100%;max-width:640px;margin:0 auto;border-radius:12px;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}.ann-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.ann-acts button{flex:1 1 140px}.sheet.wide{max-width:760px}.adm-fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.adm-fbar .filters{margin:0}.adm-sorted [data-act=moveCourse]{display:none}.wc-dur{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.wc-dur button{min-height:30px !important;height:30px !important;padding:0 11px !important}.wt{min-height:0 !important;height:26px !important;padding:0 12px !important}
 .wc-dur button{padding:5px 12px;font-size:12px;letter-spacing:.06em;background:rgba(255,255,255,.08);border:0;color:#e8efe9}
 @media (hover:hover){.wc-dur button:hover{background:rgba(255,255,255,.2) !important;box-shadow:none !important}}
 /* 8. 資訊面板滑上（課程花絮） */
@@ -1343,12 +1343,140 @@ function adminCourseCard(c, idx){
       <span>${ICON.seat}${c.levels.length ? esc(c.levels.join("、")) : "不限級別"}</span>${c.deadline ? `<span>${ICON.flag}截止 ${esc(c.deadline)}</span>` : ""}${c.form ? `<span>${ICON.note}<a href="${esc(c.form)}" target="_blank" rel="noopener">問卷連結</a>${c.mode === "問卷" ? "（問卷報名）" : ""}</span>` : ""}</div></div></div>
     ${c.note ? `<div class="meta" style="margin-top:10px">備註：${esc(c.note)}</div>` : ""}
     <div class="ac-p"><div class="bar"><i style="width:${pct}%"></i></div><b>${Math.min(act.length, c.cap)} / ${c.cap}${wait ? "・候補 " + wait : ""}</b></div>
-    <div class="acts"><span class="sw-l">${swHtml(c.statusOpen, `data-act="toggleCourse" data-id="${esc(c.id)}" data-open="${c.statusOpen ? "0" : "1"}" aria-label="開放報名"`)}<span>開放報名</span></span><button class="sm" data-act="editCourse" data-id="${esc(c.id)}">編輯</button><button class="sm ghost" data-act="dupCourse" data-id="${esc(c.id)}">複製</button>
+    <div class="acts"><span class="sw-l">${swHtml(c.statusOpen, `data-act="toggleCourse" data-id="${esc(c.id)}" data-open="${c.statusOpen ? "0" : "1"}" aria-label="開放報名"`)}<span>開放報名</span></span><button class="sm" data-act="editCourse" data-id="${esc(c.id)}">編輯</button><button class="sm ghost" data-act="dupCourse" data-id="${esc(c.id)}">複製</button><button class="sm ghost" data-act="announce" data-id="${esc(c.id)}">公告卡片</button>
       <button class="sm ghost" data-act="moveCourse" data-id="${esc(c.id)}" data-dir="-1">↑ 上移</button><button class="sm ghost" data-act="moveCourse" data-id="${esc(c.id)}" data-dir="1">↓ 下移</button>
       <button class="sm ghost" data-act="copyList" data-id="${esc(c.id)}">複製名單</button><button class="sm ghost" data-act="exportList" data-id="${esc(c.id)}">匯出名單</button>
       <button class="sm danger" data-act="delCourse" data-id="${esc(c.id)}">刪除</button></div>
     <div class="scroll"><table><tr><th>報名時間</th><th>姓名</th><th>人事號</th><th>簡碼</th><th>級別</th><th>狀態</th><th>取消時間</th><th></th></tr>${rows || '<tr><td colspan="8" class="meta">尚無人報名</td></tr>'}</table></div></div>`;
 }
+/* ---------- 課程公告卡片：產生圖片＋文字，方便貼到 LINE、Email ---------- */
+const SITE_URL = "https://thesen423.github.io/PGY/";
+const ANN_FONT = '"Microsoft JhengHei","微軟正黑體","PingFang TC","Noto Sans TC",sans-serif';
+function annCourse(id){
+  const list = (typeof S !== "undefined" && S && S.admin) || (typeof L !== "undefined" && L) || [];
+  return list.find(c => c.id === id);
+}
+function annFields(c){
+  const w = whenParts(c), d = w.d;
+  const date = d ? `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）` : (c.when || "待定");
+  const dl = c.deadline ? String(c.deadline).replace(/-/g, "/") : "";
+  const f = [["日期", date], ["時間", w.time ? w.time.replace("–", " – ") : "—"], ["地點", c.place || "—"], ["指導醫師", c.teacher || "待公布"],
+    ["參加學員", c.levels && c.levels.length ? c.levels.join("、") : "不限級別"], ["名額", (c.cap || "—") + " 名"]];
+  if (dl) f.push(["報名截止", dl]);
+  if (c.note) f.push(["備註", c.note]);
+  f.push(["報名方式", c.mode === "問卷" && c.form ? "請填寫報名問卷" : "臨床技能課程報名系統"]);
+  return { f, d };
+}
+function annWrap(ctx, text, maxW){
+  const out = []; let line = "";
+  for (const ch of String(text)) {
+    if (ch === "\n") { out.push(line); line = ""; continue; }
+    if (ctx.measureText(line + ch).width > maxW && line) { out.push(line); line = ch; } else line += ch;
+  }
+  if (line || !out.length) out.push(line);
+  return out;
+}
+function annRoundRect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function annDraw(c, logo){
+  const { f, d } = annFields(c);
+  const W = 1080, P = 52, LW = 200, GAP = 16, VX = P + LW + 16, VW = W - VX - P;
+  const cv = document.createElement("canvas"), ctx = cv.getContext("2d");
+  // 先量高度
+  ctx.font = `700 46px ${ANN_FONT}`;
+  const tLines = annWrap(ctx, c.title, W - P * 2).slice(0, 3);
+  const headH = 120 + tLines.length * 60 + 40;
+  ctx.font = `400 32px ${ANN_FONT}`;
+  const rows = f.map(([k, v]) => { const ls = annWrap(ctx, v, VW - 56); return { k, ls, h: Math.max(90, 40 + ls.length * 44) }; });
+  const bodyH = 44 + rows.reduce((a, r) => a + r.h + GAP, 0) - GAP + 44;
+  const footH = 96, H = headH + bodyH + footH;
+  const sc = 2; cv.width = W * sc; cv.height = H * sc; ctx.scale(sc, sc);
+  // 底
+  ctx.fillStyle = "#ffffff"; annRoundRect(ctx, 0, 0, W, H, 28); ctx.fill();
+  ctx.save(); annRoundRect(ctx, 0, 0, W, H, 28); ctx.clip();
+  // 頁首
+  const g = ctx.createLinearGradient(0, 0, W, headH); g.addColorStop(0, "#466f53"); g.addColorStop(1, "#86ab8f");
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, headH);
+  ctx.fillStyle = "rgba(255,255,255,.08)"; ctx.beginPath(); ctx.arc(W - 70, 40, 150, 0, Math.PI * 2); ctx.fill();
+  ctx.textBaseline = "alphabetic"; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.font = `700 26px ${ANN_FONT}`;
+  const sub = "課程公告" + (d ? `　　${d.getFullYear()} 年 ${d.getMonth() + 1} 月` : "");
+  if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "6px";
+  ctx.fillText(sub, P, 80);
+  if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "1px";
+  ctx.fillStyle = "#ffffff"; ctx.font = `700 46px ${ANN_FONT}`;
+  tLines.forEach((l, i) => ctx.fillText(l, P, 150 + i * 60));
+  ctx.fillStyle = "#e9d58a"; annRoundRect(ctx, P, 150 + (tLines.length - 1) * 60 + 30, 68, 6, 3); ctx.fill();
+  // 內容列
+  let y = headH + 44;
+  rows.forEach(r => {
+    ctx.fillStyle = "#e6efe8"; annRoundRect(ctx, P, y, LW, r.h, 18); ctx.fill();
+    ctx.fillStyle = "#2f4a37"; ctx.font = `700 30px ${ANN_FONT}`; ctx.textAlign = "center";
+    const lab = r.k.length === 2 ? r.k[0] + "　　" + r.k[1] : r.k;
+    ctx.fillText(lab, P + LW / 2, y + r.h / 2 + 11); ctx.textAlign = "left";
+    ctx.strokeStyle = "#d3e1d6"; ctx.lineWidth = 2; annRoundRect(ctx, VX, y + 1, VW, r.h - 2, 18); ctx.stroke();
+    ctx.fillStyle = "#26332a"; ctx.font = `400 32px ${ANN_FONT}`;
+    const top = y + r.h / 2 - (r.ls.length - 1) * 22 + 11;
+    r.ls.forEach((l, i) => ctx.fillText(l, VX + 28, top + i * 44));
+    y += r.h + GAP;
+  });
+  // 頁尾
+  const fy = headH + bodyH;
+  ctx.fillStyle = "#f4f7f4"; ctx.fillRect(0, fy, W, footH);
+  ctx.fillStyle = "#dfe8e1"; ctx.fillRect(0, fy, W, 2);
+  let fx = P;
+  if (logo && logo.width) { const lh = 52, lw = logo.width * lh / logo.height; ctx.drawImage(logo, P, fy + (footH - lh) / 2, lw, lh); fx = P + lw + 18; }
+  ctx.fillStyle = "#6b7a6f"; ctx.font = `700 24px ${ANN_FONT}`;
+  ctx.fillText("奇美醫院 教學部　臨床技能課程", fx, fy + footH / 2 + 9);
+  ctx.restore();
+  return cv;
+}
+function annText(c){
+  const { f } = annFields(c);
+  return [`【課程公告】${c.title}`, ...f.map(([k, v]) => `${k}｜${v}`), `報名網址｜${c.mode === "問卷" && c.form ? c.form : SITE_URL}`, "", "奇美醫院 教學部"].join("\n");
+}
+let ANN_CV = null, ANN_C = null;
+async function openAnnounce(id){
+  const c = annCourse(id); if (!c) return toast("找不到這門課程");
+  ANN_C = c;
+  let logo = null;
+  if (typeof LOGO_SRC !== "undefined" && String(LOGO_SRC).indexOf("data:") === 0) {
+    logo = new Image(); logo.src = LOGO_SRC; try { await logo.decode(); } catch (e) { logo = null; }
+  }
+  try { await document.fonts.ready; } catch (e) {}
+  ANN_CV = annDraw(c, logo);
+  sheet(`<button type="button" class="x" data-act="closeSheet" aria-label="關閉">×</button>
+    <h3 style="padding-right:44px">課程公告卡片</h3>
+    <p class="meta" style="margin:6px 0 14px">複製圖片後可直接貼到 LINE、Email 或簡報；也可以複製文字版。</p>
+    <div class="ann-pv"><img src="${ANN_CV.toDataURL("image/png")}" alt="${esc(c.title)} 課程公告"></div>
+    <div class="ann-acts"><button class="jelly" data-act="annCopyImg">複製圖片</button><button class="ghost" data-act="annDl">下載圖片</button><button class="ghost" data-act="annCopyTxt">複製文字</button></div>`, "wide");
+}
+function annDownload(){
+  if (!ANN_CV) return;
+  const a = document.createElement("a"); a.href = ANN_CV.toDataURL("image/png");
+  a.download = `課程公告_${String(ANN_C && ANN_C.title || "").replace(/[\\/:*?"<>|【】]/g, "").slice(0, 30)}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+async function annCopyImg(){
+  if (!ANN_CV) return;
+  try {
+    if (!navigator.clipboard || typeof ClipboardItem === "undefined") throw new Error("no");
+    const blob = await new Promise(r => ANN_CV.toBlob(r, "image/png"));
+    await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+    toast("已複製圖片，可以直接貼上");
+  } catch (e) { annDownload(); toast("這個瀏覽器無法直接複製圖片，已改為下載"); }
+}
+async function annCopyTxt(){
+  const t = annText(ANN_C);
+  try { await navigator.clipboard.writeText(t); toast("已複製文字"); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); toast("已複製文字"); } catch (er) { toast("複製失敗"); } ta.remove(); }
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest && e.target.closest("[data-act]"); if (!t) return;
+  const a = t.dataset.act;
+  if (a === "announce") { e.stopPropagation(); openAnnounce(t.dataset.id); }
+  else if (a === "annCopyImg") { e.stopPropagation(); annCopyImg(); }
+  else if (a === "annDl") { e.stopPropagation(); annDownload(); }
+  else if (a === "annCopyTxt") { e.stopPropagation(); annCopyTxt(); }
+}, true);
 function adminFilterHtml(L, cur){
   const n = { all: L.length, open: L.filter(c => c.open).length, closed: L.filter(c => !c.open).length };
   return `<div class="adm-fbar"><div class="filters seg">${[["all", "全部"], ["open", "報名中"], ["closed", "已截止"]].map(([v, l]) => `<label class="seg-i"><input type="radio" name="admFilter" value="${v}" ${v === cur ? "checked" : ""}><span>${l} ${n[v]}</span></label>`).join("")}</div>${ddHtml({ name: "admSort", cls: "sm", label: "排序", items: [["default", "自訂順序"], ["new", "日期：新 → 舊"], ["old", "日期：舊 → 新"]], value: ADM_SORT })}</div>`;
