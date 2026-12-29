@@ -663,22 +663,22 @@ a.n-item,.u-item{cursor:pointer}
 @keyframes swStretch{50%{width:32px}}
 .sw-l{display:inline-flex;align-items:center;gap:10px;margin:0;font-size:13px;color:var(--tx);letter-spacing:.08em;cursor:pointer}
 /* 7. 滾輪選擇器 */
-.wheel-card{background:#1f2b23;color:#e8efe9;border-radius:22px;padding:16px 16px 12px;margin-top:8px;box-shadow:0 20px 40px -24px rgba(10,20,14,.8)}
+.wheel-card{background:#1f2b23;color:#e8efe9;border-radius:18px;padding:12px 14px 10px;margin-top:8px;box-shadow:0 20px 40px -24px rgba(10,20,14,.8)}
 .wc-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .wc-tabs{display:flex;gap:4px;background:rgba(255,255,255,.08);border-radius:999px;padding:3px}
 .wt{background:transparent;border:0;color:rgba(232,239,233,.6);padding:5px 14px;font-size:12px;letter-spacing:.12em;border-radius:999px}
 .wt.on{background:rgba(255,255,255,.14);color:#fff}
-.wc-time{font-family:var(--en);font-size:34px;line-height:1;color:rgb(var(--g));letter-spacing:.02em}
+.wc-time{font-family:var(--en);font-size:22px;line-height:1;color:rgb(var(--g));letter-spacing:.02em}
 @media (prefers-color-scheme:light){.wc-time{color:#9fd3ab}}
-.wc-cols{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;height:216px;margin-top:10px;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
-.wc-band{position:absolute;left:4px;right:4px;top:50%;height:38px;margin-top:-19px;border-radius:12px;background:rgba(255,255,255,.09);pointer-events:none}
+.wc-cols{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;height:180px;margin-top:6px;-webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)}
+.wc-band{position:absolute;left:4px;right:4px;top:50%;height:36px;margin-top:-18px;border-radius:10px;background:rgba(255,255,255,.09);pointer-events:none}
 .wcol{position:relative;perspective:600px;cursor:grab;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
 .wcol:active{cursor:grabbing}
 .wcol:focus-visible{box-shadow:inset 0 0 0 2px rgba(159,211,171,.5);border-radius:12px}
 .w-drum{position:absolute;inset:0;transform-style:preserve-3d}
-.w-it{position:absolute;left:0;right:0;top:50%;height:36px;line-height:36px;text-align:center;font-family:var(--en);font-size:19px;color:#e8efe9;backface-visibility:hidden;font-weight:400}
-.w-it.c{font-weight:700;color:#fff;font-size:21px}
-.wc-dur{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.w-it{position:absolute;left:0;right:0;top:50%;height:36px;line-height:36px;text-align:center;font-family:var(--en);font-size:15px;color:#e8efe9;backface-visibility:hidden;font-weight:400}
+.w-it.c{font-weight:700;color:#fff;font-size:17px}
+.adm-fbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.adm-fbar .filters{margin:0}.adm-sorted [data-act=moveCourse]{display:none}.wc-dur{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.wc-dur button{min-height:30px !important;height:30px !important;padding:0 11px !important}.wt{min-height:0 !important;height:26px !important;padding:0 12px !important}
 .wc-dur button{padding:5px 12px;font-size:12px;letter-spacing:.06em;background:rgba(255,255,255,.08);border:0;color:#e8efe9}
 @media (hover:hover){.wc-dur button:hover{background:rgba(255,255,255,.2) !important;box-shadow:none !important}}
 /* 8. 資訊面板滑上（課程花絮） */
@@ -1351,8 +1351,20 @@ function adminCourseCard(c, idx){
 }
 function adminFilterHtml(L, cur){
   const n = { all: L.length, open: L.filter(c => c.open).length, closed: L.filter(c => !c.open).length };
-  return `<div class="filters seg">${[["all", "全部"], ["open", "報名中"], ["closed", "已截止"]].map(([v, l]) => `<label class="seg-i"><input type="radio" name="admFilter" value="${v}" ${v === cur ? "checked" : ""}><span>${l} ${n[v]}</span></label>`).join("")}</div>`;
+  return `<div class="adm-fbar"><div class="filters seg">${[["all", "全部"], ["open", "報名中"], ["closed", "已截止"]].map(([v, l]) => `<label class="seg-i"><input type="radio" name="admFilter" value="${v}" ${v === cur ? "checked" : ""}><span>${l} ${n[v]}</span></label>`).join("")}</div>${ddHtml({ name: "admSort", cls: "sm", label: "排序", items: [["default", "自訂順序"], ["new", "日期：新 → 舊"], ["old", "日期：舊 → 新"]], value: ADM_SORT })}</div>`;
 }
+// 後台課程排序：自訂順序（可上移／下移）或依上課日期
+let ADM_SORT = (() => { try { const v = localStorage.getItem("admSort"); return ["new", "old"].indexOf(v) >= 0 ? v : "default"; } catch (e) { return "default"; } })();
+function admSorted(list){
+  if (ADM_SORT === "default") return list;
+  const t = c => { const d = startOf(c); return d ? d.getTime() : (ADM_SORT === "new" ? -Infinity : Infinity); };
+  return list.slice().sort((a, b) => ADM_SORT === "new" ? t(b) - t(a) : t(a) - t(b));
+}
+document.addEventListener("ddchange", e => {
+  if (e.detail.name !== "admSort") return;
+  ADM_SORT = e.detail.value; try { localStorage.setItem("admSort", ADM_SORT); } catch (er) {}
+  render();
+});
 function copyRoster(c){
   const lines = c.regs.filter(r => r.status !== "已取消").map((r, i) => [i + 1, r.status, r.name, r.empId, r.code || "", r.level, r.time].join("\t"));
   copyText(["序號\t狀態\t姓名\t人事號\t簡碼\t級別\t報名時間"].concat(lines).join("\n"));
@@ -1421,7 +1433,7 @@ function courseEditor(c, err, dup, list){
     ${comboHtml("place", "地點", uniqVals(list, "place"), c.place, "輸入新的地點")}
     ${comboHtml("teacher", "課程導師", uniqVals(list, "teacher"), c.teacher, "例：心內 王小明 醫師", "待公布（先不填）")}
     <div class="grid2"><div><label>名額</label><div class="stepper"><button type="button" class="ghost" data-act="capStep" data-d="-1">−</button><input name="cap" type="number" min="1" value="${esc(c.cap || 6)}" inputmode="numeric"><button type="button" class="ghost" data-act="capStep" data-d="1">＋</button></div>
-      <div class="quick">${[4, 6, 8, 10, 12].map(n => `<button type="button" class="ghost" data-act="capSet" data-v="${n}">${n}</button>`).join("")}</div></div>
+      </div>
       <div><label>報名狀態</label><div class="sw-l" style="margin-top:6px">${swHtml(c.statusOpen, 'data-field="open" aria-label="開放報名"')}<span class="sw-t">${c.statusOpen ? "開放報名中" : "手動截止"}</span></div><input type="hidden" name="open" value="${c.statusOpen ? "1" : "0"}"></div></div>
     <label>限定級別（都不選＝不限）</label><div class="seg">${lv}</div>
     <label>報名截止</label><div class="seg">${r("dlMode", "none", "不設定", dlMode)}${r("dlMode", "d1", "課前一天 17:00", dlMode)}${r("dlMode", "d3", "課前三天 17:00", dlMode)}${r("dlMode", "custom", "自訂", dlMode)}</div>
@@ -2296,8 +2308,8 @@ function adminHtml(){
   h += `<div class="adm-tabs slidenav"><span class="sn-pill"></span>${tabs.map(([v, l]) => `<button data-sn class="${S.admTab === v ? "on" : ""}" data-act="admTab" data-v="${v}">${l}</button>`).join("")}</div>`;
   if (S.admTab === "ana") return h + anaHtml(L);
   if (S.admTab === "stu") return h + stuHtml(L);
-  const list = L.filter(c => S.admFilter === "all" || (S.admFilter === "open" ? c.open : !c.open)).sort((a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0));
-  return h + kpiHtml(L) + `<div class="adm-layout"><main>${adminFilterHtml(L, S.admFilter)}${list.length ? list.map(adminCourseCard).join("") : '<div class="card meta">還沒有課程，按上方「新增課程」開始。</div>'}</main>
+  const list = admSorted(L.filter(c => S.admFilter === "all" || (S.admFilter === "open" ? c.open : !c.open)).sort((a, b) => (b.open ? 1 : 0) - (a.open ? 1 : 0)));
+  return h + kpiHtml(L) + `<div class="adm-layout"><main class="${ADM_SORT !== "default" ? "adm-sorted" : ""}">${adminFilterHtml(L, S.admFilter)}${list.length ? list.map(adminCourseCard).join("") : '<div class="card meta">還沒有課程，按上方「新增課程」開始。</div>'}</main>
     <aside>${distAdminHtml(L)}${rosterAdminHtml(S.rosterMode)}${heroAdminHtml(S.heroStyle, S.photosAdmin)}${themeAdminHtml(S.theme)}${newsAdminHtml()}</aside></div>`;
 }
 async function loadAdmin(){
