@@ -1361,10 +1361,8 @@ function annFields(c){
   const date = d ? `${d.getFullYear()} 年 ${d.getMonth() + 1} 月 ${d.getDate()} 日（${WD[d.getDay()]}）` : (c.when || "待定");
   const dl = c.deadline ? String(c.deadline).replace(/-/g, "/") : "";
   const f = [["日期", date], ["時間", w.time ? w.time.replace("–", " – ") : "—"], ["地點", c.place || "—"], ["指導醫師", c.teacher || "待公布"],
-    ["參加學員", c.levels && c.levels.length ? c.levels.join("、") : "不限級別"], ["名額", (c.cap || "—") + " 名"]];
-  if (dl) f.push(["報名截止", dl]);
+    ["參加學員", c.levels && c.levels.length ? c.levels.join("、") : "不限級別"], ["參加名單", (c.regs || []).filter(r => r.status === "正取").map(r => r.name).filter(Boolean).join("、") || "尚無人報名"]];
   if (c.note) f.push(["備註", c.note]);
-  f.push(["報名方式", c.mode === "問卷" && c.form ? "請填寫報名問卷" : "臨床技能課程報名系統"]);
   return { f, d };
 }
 function annWrap(ctx, text, maxW){
@@ -1431,7 +1429,7 @@ function annDraw(c, logo){
 }
 function annText(c){
   const { f } = annFields(c);
-  return [`【課程公告】${c.title}`, ...f.map(([k, v]) => `${k}｜${v}`), `報名網址｜${c.mode === "問卷" && c.form ? c.form : SITE_URL}`, "", "奇美醫院 教學部"].join("\n");
+  return [`【課程公告】${c.title}`, ...f.map(([k, v]) => `${k}｜${v}`), "", "奇美醫院 教學部"].join("\n");
 }
 let ANN_CV = null, ANN_C = null;
 async function openAnnounce(id){
